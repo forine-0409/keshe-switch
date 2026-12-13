@@ -1,0 +1,840 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2100" height="1420" viewBox="0 0 2100 1420">
+<rect x="0" y="0" width="2100" height="1420" fill="#f7f9fc"/>
+<rect x="10" y="10" width="2080" height="1400" fill="#f7f9fc" stroke="#263238" stroke-width="2.5"/>
+<rect x="10" y="10" width="2080" height="62" fill="#1a237e"/>
+<text x="1050.0" y="38" font-size="22" fill="#ffffff" text-anchor="middle" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">《传感与检测技术》课程设计 —— 基于 STC89C52 的智能声光控延时开关硬件原理图</text>
+<text x="1050.0" y="61" font-size="13.5" fill="#c5cae9" text-anchor="middle" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">方案：AT89C52 主控 + 光敏电阻/ADC0832 光照采集 + 驻极体话筒/LM358 声音放大整形 + PC817/继电器强弱电隔离 + LCD1602 交互（可直接用于 Proteus 8 仿真）</text>
+<rect x="28" y="94" width="612" height="446" rx="8" fill="#ffffff" stroke="#1565c0" stroke-width="1.8" stroke-dasharray="8,5"/>
+<rect x="38" y="81" width="434.5" height="24" rx="4" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.2"/>
+<text x="46" y="98" font-size="14" fill="#0d47a1" text-anchor="start" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">一、降压整流稳压电源模块 (220V AC → +5V DC)</text>
+<circle cx="80" cy="264" r="23" fill="#fff3e0" stroke="#e65100" stroke-width="2.2"/>
+<path d="M 67 264 Q 73 251 80 264 T 93 264" fill="none" stroke="#e65100" stroke-width="2.2"/>
+<text x="110" y="260" font-size="11.5" fill="#bf360c" text-anchor="start" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">AC 220V</text>
+<text x="110" y="275" font-size="11" fill="#bf360c" text-anchor="start" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">50Hz</text>
+<line x1="80" y1="241" x2="80" y2="198" stroke="#bf360c" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="80" y1="198" x2="102" y2="198" stroke="#bf360c" stroke-width="2.2" stroke-linecap="round"/>
+<rect x="102" y="191" width="34" height="14" fill="#fff" stroke="#bf360c" stroke-width="2"/>
+<line x1="102" y1="198" x2="136" y2="198" stroke="#bf360c" stroke-width="1.5" stroke-linecap="round"/>
+<text x="119" y="182" font-size="11.2" fill="#bf360c" text-anchor="middle" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">F1 0.5A</text>
+<line x1="136" y1="198" x2="182" y2="198" stroke="#bf360c" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="80" y1="287" x2="80" y2="326" stroke="#bf360c" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="80" y1="326" x2="182" y2="326" stroke="#bf360c" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="182" y1="198" x2="182" y2="224" stroke="#bf360c" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M 182 224 C 197 224, 197 244, 182 244 C 197 244, 197 264, 182 264 C 197 264, 197 284, 182 284 C 197 284, 197 304, 182 304" fill="none" stroke="#bf360c" stroke-width="2.2"/>
+<line x1="182" y1="304" x2="182" y2="326" stroke="#bf360c" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="202" y1="214" x2="202" y2="310" stroke="#333" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="208" y1="214" x2="208" y2="310" stroke="#333" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="228" y1="210" x2="228" y2="224" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M 228 224 C 213 224, 213 244, 228 244 C 213 244, 213 264, 228 264 C 213 264, 213 284, 228 284 C 213 284, 213 304, 228 304" fill="none" stroke="#155724" stroke-width="2.2"/>
+<line x1="228" y1="304" x2="228" y2="326" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<text x="205" y="166" font-size="11.2" fill="#222" text-anchor="middle" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">TR1 (TRAN-2P2S)</text>
+<text x="205" y="344" font-size="11.2" fill="#555" text-anchor="middle" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">220V : 9V</text>
+<line x1="228" y1="210" x2="278" y2="210" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="278" y1="210" x2="278" y2="232" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="228" y1="326" x2="278" y2="326" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="278" y1="326" x2="278" y2="298" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<polygon points="278,232 312,265 278,298 244,265" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2.2"/>
+<text x="278" y="256" font-size="11.5" fill="#1b5e20" text-anchor="middle" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">BR1</text>
+<text x="278" y="272" font-size="10.2" fill="#2e7d32" text-anchor="middle" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">BRIDGE</text>
+<text x="278" y="244" font-size="11.5" fill="#333" text-anchor="middle" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">~</text>
+<text x="278" y="293" font-size="11.5" fill="#333" text-anchor="middle" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">~</text>
+<text x="301" y="269" font-size="12.5" fill="#c62828" text-anchor="middle" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">+</text>
+<text x="255" y="269" font-size="12.5" fill="#1565c0" text-anchor="middle" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">−</text>
+<line x1="312" y1="265" x2="326" y2="265" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="326" y1="265" x2="326" y2="210" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="326" y1="210" x2="412" y2="210" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="244" y1="265" x2="238" y2="265" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="238" y1="265" x2="238" y2="380" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="238" y1="380" x2="576" y2="380" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="446" y1="380" x2="446" y2="390" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="435" y1="390" x2="457" y2="390" stroke="#155724" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="439" y1="395" x2="453" y2="395" stroke="#155724" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="442.5" y1="400" x2="449.5" y2="400" stroke="#155724" stroke-width="1.8" stroke-linecap="round"/>
+<circle cx="348" cy="210" r="4" fill="#155724"/>
+<circle cx="348" cy="380" r="4" fill="#155724"/>
+<line x1="348" y1="210" x2="348" y2="286" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="337" y1="286" x2="359" y2="286" stroke="#1565c0" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="337" y1="294" x2="359" y2="294" stroke="#1565c0" stroke-width="2.6" stroke-linecap="round"/>
+<text x="337" y="282" font-size="12" fill="#c62828" text-anchor="middle" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">+</text>
+<text x="333" y="289" font-size="11.8" fill="#222" text-anchor="end" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">C1</text>
+<text x="333" y="303" font-size="11.2" fill="#444" text-anchor="end" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">470μF</text>
+<line x1="348" y1="294" x2="348" y2="380" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="382" cy="210" r="4" fill="#155724"/>
+<circle cx="382" cy="380" r="4" fill="#155724"/>
+<line x1="382" y1="210" x2="382" y2="286" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="371" y1="286" x2="393" y2="286" stroke="#1565c0" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="371" y1="294" x2="393" y2="294" stroke="#1565c0" stroke-width="2.6" stroke-linecap="round"/>
+<text x="397" y="289" font-size="11.8" fill="#222" text-anchor="start" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">C2</text>
+<text x="397" y="303" font-size="11.2" fill="#444" text-anchor="start" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">0.1μF</text>
+<line x1="382" y1="294" x2="382" y2="380" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<rect x="412" y="188" width="68" height="58" rx="4" fill="#fff8e1" stroke="#0d47a1" stroke-width="2.2"/>
+<text x="446" y="210" font-size="12.5" fill="#0d47a1" text-anchor="middle" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">U1</text>
+<text x="446" y="227" font-size="12.5" fill="#0d47a1" text-anchor="middle" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">LM7805</text>
+<text x="419" y="206" font-size="10.5" fill="#555" text-anchor="start" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">1</text>
+<text x="472" y="206" font-size="10.5" fill="#555" text-anchor="end" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">3</text>
+<text x="446" y="242" font-size="10" fill="#555" text-anchor="middle" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">2 GND</text>
+<line x1="446" y1="246" x2="446" y2="380" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="446" cy="380" r="4" fill="#155724"/>
+<line x1="480" y1="210" x2="576" y2="210" stroke="#c62828" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="576" y1="210" x2="576" y2="197" stroke="#c62828" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="567" y1="197" x2="585" y2="197" stroke="#c62828" stroke-width="2.6" stroke-linecap="round"/>
+<text x="576" y="191" font-size="12.5" fill="#c62828" text-anchor="middle" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">+5V</text>
+<circle cx="508" cy="210" r="4" fill="#c62828"/>
+<circle cx="508" cy="380" r="4" fill="#155724"/>
+<line x1="508" y1="210" x2="508" y2="286" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="497" y1="286" x2="519" y2="286" stroke="#1565c0" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="497" y1="294" x2="519" y2="294" stroke="#1565c0" stroke-width="2.6" stroke-linecap="round"/>
+<text x="497" y="282" font-size="12" fill="#c62828" text-anchor="middle" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">+</text>
+<text x="493" y="289" font-size="11.8" fill="#222" text-anchor="end" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">C3</text>
+<text x="493" y="303" font-size="11.2" fill="#444" text-anchor="end" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">100μF</text>
+<line x1="508" y1="294" x2="508" y2="380" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="540" cy="210" r="4" fill="#c62828"/>
+<circle cx="540" cy="380" r="4" fill="#155724"/>
+<line x1="540" y1="210" x2="540" y2="286" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="529" y1="286" x2="551" y2="286" stroke="#1565c0" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="529" y1="294" x2="551" y2="294" stroke="#1565c0" stroke-width="2.6" stroke-linecap="round"/>
+<text x="555" y="289" font-size="11.8" fill="#222" text-anchor="start" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">C4</text>
+<text x="555" y="303" font-size="11.2" fill="#444" text-anchor="start" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">0.1μF</text>
+<line x1="540" y1="294" x2="540" y2="380" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="576" cy="210" r="4" fill="#c62828"/>
+<line x1="576" y1="210" x2="576" y2="238" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<rect x="569.5" y="238.0" width="13" height="42" fill="#fffde7" stroke="#b71c1c" stroke-width="2" rx="1"/>
+<text x="587" y="257" font-size="11.8" fill="#222" text-anchor="start" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">R1</text>
+<text x="587" y="271" font-size="11.2" fill="#444" text-anchor="start" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">1kΩ</text>
+<line x1="576" y1="280" x2="576" y2="318" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<polygon points="568.5,318.5 583.5,318.5 576,333.5" fill="#4caf50" stroke="#b71c1c" stroke-width="1.8"/>
+<line x1="568.5" y1="333.5" x2="583.5" y2="333.5" stroke="#b71c1c" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="585" y1="322" x2="592" y2="316" stroke="#e65100" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="587" y1="328" x2="594" y2="322" stroke="#e65100" stroke-width="1.5" stroke-linecap="round"/>
+<text x="596" y="325" font-size="11.5" fill="#222" text-anchor="start" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">D1</text>
+<text x="596" y="339" font-size="10.8" fill="#444" text-anchor="start" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">PWR</text>
+<line x1="576" y1="334" x2="576" y2="380" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<rect x="44" y="428" width="580" height="96" rx="6" fill="#fffde7" stroke="#fbc02d" stroke-width="1.4"/>
+<text x="58" y="450" font-size="12.5" fill="#e65100" text-anchor="start" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">说明与 Proteus 仿真提示：</text>
+<text x="58" y="471" font-size="11.6" fill="#333" text-anchor="start" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">1. 实物采用 220V→9V 变压器 + 桥式整流 + LM7805 稳压输出稳定 +5V，为单片机与传感器供电。</text>
+<text x="58" y="491" font-size="11.6" fill="#333" text-anchor="start" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">2. 滤波电容 C1/C3 抑制低频纹波，C2/C4 滤除高频干扰，保证 AD 采样与音频放大稳定。</text>
+<text x="58" y="511" font-size="11.6" fill="#333" text-anchor="start" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">3. Proteus 做数字逻辑联调时，可直接用 POWER(+5V) 终端供电，避免交流电源拖慢仿真速度。</text>
+<rect x="662" y="94" width="736" height="446" rx="8" fill="#ffffff" stroke="#6a1b9a" stroke-width="1.8" stroke-dasharray="8,5"/>
+<rect x="672" y="81" width="421.0" height="24" rx="4" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="1.2"/>
+<text x="680" y="98" font-size="14" fill="#4a148c" text-anchor="start" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">二、声音检测、放大与整形模块 (驻极体话筒 + LM358)</text>
+<line x1="708" y1="162" x2="708" y2="149" stroke="#c62828" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="699" y1="149" x2="717" y2="149" stroke="#c62828" stroke-width="2.6" stroke-linecap="round"/>
+<text x="708" y="143" font-size="12.5" fill="#c62828" text-anchor="middle" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">+5V</text>
+<line x1="708" y1="162" x2="708" y2="180" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<rect x="701.5" y="180.0" width="13" height="42" fill="#fffde7" stroke="#b71c1c" stroke-width="2" rx="1"/>
+<text x="719" y="199" font-size="11.8" fill="#222" text-anchor="start" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">R3</text>
+<text x="719" y="213" font-size="11.2" fill="#444" text-anchor="start" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">4.7kΩ</text>
+<line x1="708" y1="222" x2="708" y2="290" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="708" cy="255" r="4" fill="#155724"/>
+<circle cx="708" cy="312" r="20" fill="#e8eaf6" stroke="#3949ab" stroke-width="2.2"/>
+<line x1="688" y1="292" x2="688" y2="332" stroke="#3949ab" stroke-width="3.0" stroke-linecap="round"/>
+<text x="708" y="316" font-size="11" fill="#1a237e" text-anchor="middle" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">MIC</text>
+<text x="708" y="348" font-size="11.2" fill="#222" text-anchor="middle" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">MK1 驻极体</text>
+<line x1="708" y1="332" x2="708" y2="372" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="708" y1="372" x2="708" y2="382" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="697" y1="382" x2="719" y2="382" stroke="#155724" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="701" y1="387" x2="715" y2="387" stroke="#155724" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="704.5" y1="392" x2="711.5" y2="392" stroke="#155724" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="708" y1="255" x2="756" y2="255" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="756" y1="244" x2="756" y2="266" stroke="#1565c0" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="764" y1="244" x2="764" y2="266" stroke="#1565c0" stroke-width="2.6" stroke-linecap="round"/>
+<text x="750" y="247" font-size="12" fill="#c62828" text-anchor="middle" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">+</text>
+<text x="760" y="238" font-size="11.5" fill="#222" text-anchor="middle" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">C6 10μF</text>
+<line x1="764" y1="255" x2="794" y2="255" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<rect x="794.0" y="248.5" width="44" height="13" fill="#fffde7" stroke="#b71c1c" stroke-width="2" rx="1"/>
+<text x="816" y="243" font-size="11.8" fill="#222" text-anchor="middle" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">R7 1kΩ</text>
+<line x1="838" y1="255" x2="876" y2="255" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="794" y1="346" x2="794" y2="333" stroke="#c62828" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="785" y1="333" x2="803" y2="333" stroke="#c62828" stroke-width="2.6" stroke-linecap="round"/>
+<text x="794" y="327" font-size="12.5" fill="#c62828" text-anchor="middle" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">+5V</text>
+<line x1="794" y1="346" x2="794" y2="356" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<rect x="787.5" y="357.0" width="13" height="34" fill="#fffde7" stroke="#b71c1c" stroke-width="2" rx="1"/>
+<text x="783" y="372" font-size="11.8" fill="#222" text-anchor="end" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">R4</text>
+<text x="783" y="386" font-size="11.2" fill="#444" text-anchor="end" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">10kΩ</text>
+<line x1="794" y1="391" x2="794" y2="415" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="794" cy="403" r="4" fill="#155724"/>
+<rect x="787.5" y="415.0" width="13" height="34" fill="#fffde7" stroke="#b71c1c" stroke-width="2" rx="1"/>
+<text x="783" y="430" font-size="11.8" fill="#222" text-anchor="end" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">R5</text>
+<text x="783" y="444" font-size="11.2" fill="#444" text-anchor="end" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">10kΩ</text>
+<line x1="794" y1="449" x2="794" y2="464" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="794" y1="464" x2="794" y2="474" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="783" y1="474" x2="805" y2="474" stroke="#155724" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="787" y1="479" x2="801" y2="479" stroke="#155724" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="790.5" y1="484" x2="797.5" y2="484" stroke="#155724" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="794" y1="403" x2="842" y2="403" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="842" cy="403" r="4" fill="#155724"/>
+<line x1="842" y1="403" x2="842" y2="430" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="831" y1="430" x2="853" y2="430" stroke="#1565c0" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="831" y1="438" x2="853" y2="438" stroke="#1565c0" stroke-width="2.6" stroke-linecap="round"/>
+<text x="831" y="426" font-size="12" fill="#c62828" text-anchor="middle" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">+</text>
+<text x="857" y="433" font-size="11.8" fill="#222" text-anchor="start" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">C7</text>
+<text x="857" y="447" font-size="11.2" fill="#444" text-anchor="start" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">10μF</text>
+<line x1="842" y1="438" x2="842" y2="464" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="842" y1="464" x2="842" y2="474" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="831" y1="474" x2="853" y2="474" stroke="#155724" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="835" y1="479" x2="849" y2="479" stroke="#155724" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="838.5" y1="484" x2="845.5" y2="484" stroke="#155724" stroke-width="1.8" stroke-linecap="round"/>
+<polyline points="842,403 858,403 858,285 876,285" stroke="#155724" stroke-width="2.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="828" y="396" font-size="10.5" fill="#6a1b9a" text-anchor="middle" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">2.5V偏置</text>
+<polygon points="876,240 876,300 936,270" fill="#fff8e1" stroke="#0d47a1" stroke-width="2.2"/>
+<text x="885" y="260" font-size="15" fill="#1565c0" text-anchor="middle" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">−</text>
+<text x="885" y="289" font-size="15" fill="#c62828" text-anchor="middle" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">+</text>
+<text x="902" y="235" font-size="12" fill="#0d47a1" text-anchor="middle" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">U3A (LM358)</text>
+<text x="902" y="314" font-size="11.2" fill="#444" text-anchor="middle" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">一级放大 Av≈100</text>
+<text x="868" y="249" font-size="10.2" fill="#555" text-anchor="start" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">2</text>
+<text x="868" y="297" font-size="10.2" fill="#555" text-anchor="start" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">3</text>
+<text x="940" y="264" font-size="10.2" fill="#555" text-anchor="start" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">1</text>
+<line x1="904" y1="212" x2="904" y2="199" stroke="#c62828" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="895" y1="199" x2="913" y2="199" stroke="#c62828" stroke-width="2.6" stroke-linecap="round"/>
+<text x="904" y="193" font-size="12.5" fill="#c62828" text-anchor="middle" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">+5V(Pin8)</text>
+<line x1="904" y1="212" x2="904" y2="253" stroke="#c62828" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="904" y1="287" x2="904" y2="344" stroke="#155724" stroke-width="1.8" stroke-linecap="round"/>
+<text x="911" y="336" font-size="10" fill="#555" text-anchor="start" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">Pin4</text>
+<line x1="904" y1="344" x2="904" y2="354" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="893" y1="354" x2="915" y2="354" stroke="#155724" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="897" y1="359" x2="911" y2="359" stroke="#155724" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="900.5" y1="364" x2="907.5" y2="364" stroke="#155724" stroke-width="1.8" stroke-linecap="round"/>
+<circle cx="862" cy="255" r="4" fill="#155724"/>
+<polyline points="862,255 862,156 890,156" stroke="#155724" stroke-width="2.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="890.0" y="149.5" width="44" height="13" fill="#fffde7" stroke="#b71c1c" stroke-width="2" rx="1"/>
+<text x="912" y="144" font-size="11.8" fill="#222" text-anchor="middle" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">R8 100kΩ</text>
+<polyline points="934,156 956,156 956,270" stroke="#155724" stroke-width="2.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="936" y1="270" x2="980" y2="270" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="956" cy="270" r="4" fill="#155724"/>
+<line x1="980" y1="259" x2="980" y2="281" stroke="#1565c0" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="988" y1="259" x2="988" y2="281" stroke="#1565c0" stroke-width="2.6" stroke-linecap="round"/>
+<text x="984" y="295" font-size="11.5" fill="#222" text-anchor="middle" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">C8 1μF</text>
+<line x1="988" y1="270" x2="1020" y2="270" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<polygon points="1023,262 1023,278 1038,270" fill="#ffe0b2" stroke="#b71c1c" stroke-width="2"/>
+<line x1="1038" y1="262" x2="1038" y2="278" stroke="#b71c1c" stroke-width="2.4" stroke-linecap="round"/>
+<text x="1031" y="256" font-size="11.5" fill="#222" text-anchor="middle" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">D2 1N4148</text>
+<line x1="1038" y1="270" x2="1146" y2="270" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="1050" cy="270" r="4" fill="#155724"/>
+<line x1="1050" y1="270" x2="1050" y2="304" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<rect x="1043.5" y="304.0" width="13" height="42" fill="#fffde7" stroke="#b71c1c" stroke-width="2" rx="1"/>
+<text x="1039" y="323" font-size="11.8" fill="#222" text-anchor="end" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">R9</text>
+<text x="1039" y="337" font-size="11.2" fill="#444" text-anchor="end" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">47kΩ</text>
+<line x1="1050" y1="346" x2="1050" y2="376" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="1050" y1="376" x2="1050" y2="386" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="1039" y1="386" x2="1061" y2="386" stroke="#155724" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="1043" y1="391" x2="1057" y2="391" stroke="#155724" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="1046.5" y1="396" x2="1053.5" y2="396" stroke="#155724" stroke-width="1.8" stroke-linecap="round"/>
+<circle cx="1112" cy="270" r="4" fill="#155724"/>
+<line x1="1112" y1="270" x2="1112" y2="323" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="1101" y1="323" x2="1123" y2="323" stroke="#1565c0" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="1101" y1="331" x2="1123" y2="331" stroke="#1565c0" stroke-width="2.6" stroke-linecap="round"/>
+<text x="1097" y="326" font-size="11.8" fill="#222" text-anchor="end" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">C9</text>
+<text x="1097" y="340" font-size="11.2" fill="#444" text-anchor="end" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">0.47μF</text>
+<line x1="1112" y1="331" x2="1112" y2="376" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="1112" y1="376" x2="1112" y2="386" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="1101" y1="386" x2="1123" y2="386" stroke="#155724" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="1105" y1="391" x2="1119" y2="391" stroke="#155724" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="1108.5" y1="396" x2="1115.5" y2="396" stroke="#155724" stroke-width="1.8" stroke-linecap="round"/>
+<polygon points="1150,255 1150,315 1210,285" fill="#fff8e1" stroke="#0d47a1" stroke-width="2.2"/>
+<text x="1159" y="275" font-size="15" fill="#c62828" text-anchor="middle" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">+</text>
+<text x="1159" y="304" font-size="15" fill="#1565c0" text-anchor="middle" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">−</text>
+<text x="1176" y="250" font-size="12" fill="#0d47a1" text-anchor="middle" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">U3B (LM358)</text>
+<text x="1176" y="329" font-size="11.2" fill="#444" text-anchor="middle" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">电压比较整形</text>
+<text x="1140" y="264" font-size="10.2" fill="#555" text-anchor="start" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">5</text>
+<text x="1140" y="312" font-size="10.2" fill="#555" text-anchor="start" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">6</text>
+<text x="1214" y="279" font-size="10.2" fill="#555" text-anchor="start" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">7</text>
+<line x1="1188" y1="374" x2="1188" y2="361" stroke="#c62828" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="1179" y1="361" x2="1197" y2="361" stroke="#c62828" stroke-width="2.6" stroke-linecap="round"/>
+<text x="1188" y="355" font-size="12.5" fill="#c62828" text-anchor="middle" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">+5V</text>
+<line x1="1188" y1="374" x2="1188" y2="386" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<rect x="1181.5" y="386" width="13" height="46" fill="#fffde7" stroke="#b71c1c" stroke-width="2" rx="1"/>
+<line x1="1166" y1="409" x2="1179" y2="409" stroke="#155724" stroke-width="2.0" stroke-linecap="round"/>
+<polygon points="1180,409 1173,405 1173,413" fill="#b71c1c"/>
+<text x="1200" y="406" font-size="11.8" fill="#222" text-anchor="start" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">RV2</text>
+<text x="1200" y="421" font-size="11.2" fill="#444" text-anchor="start" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">10kΩ(声音阈值)</text>
+<line x1="1188" y1="432" x2="1188" y2="456" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="1188" y1="456" x2="1188" y2="466" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="1177" y1="466" x2="1199" y2="466" stroke="#155724" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="1181" y1="471" x2="1195" y2="471" stroke="#155724" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="1184.5" y1="476" x2="1191.5" y2="476" stroke="#155724" stroke-width="1.8" stroke-linecap="round"/>
+<polyline points="1166,409 1140,409 1140,300 1150,300" stroke="#155724" stroke-width="2.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="1210" y1="285" x2="1226" y2="285" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<rect x="1226.0" y="278.5" width="44" height="13" fill="#fffde7" stroke="#b71c1c" stroke-width="2" rx="1"/>
+<text x="1248" y="273" font-size="11.8" fill="#222" text-anchor="middle" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">R10 1kΩ</text>
+<line x1="1270" y1="285" x2="1286" y2="285" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<polygon points="1286,285 1295,274.5 1386,274.5 1386,295.5 1295,295.5" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="1.5"/>
+<text x="1299" y="289.2" font-size="11.2" fill="#4a148c" text-anchor="start" font-weight="bold" font-family="Consolas, Microsoft YaHei, monospace">SOUND_TRIG</text>
+<text x="1336" y="312" font-size="11.2" fill="#6a1b9a" text-anchor="middle" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">→ 接 P3.2 (INT0)</text>
+<rect x="676" y="486" width="708" height="44" rx="5" fill="#f3e5f5" stroke="#ab47bc" stroke-width="1.2"/>
+<text x="688" y="504" font-size="11.4" fill="#4a148c" text-anchor="start" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">Proteus 仿真提示：驻极体话筒在静态仿真中无法直接收音，调试时在 MIC_IN 处接信号源 (VSINE 1kHz, 10mV)</text>
+<text x="688" y="521" font-size="11.4" fill="#4a148c" text-anchor="start" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">或用按钮+脉冲源模拟拍手信号；调节 RV2 可设定触发门槛，有效滤除环境轻微背景噪声。</text>
+<rect x="1420" y="94" width="652" height="446" rx="8" fill="#ffffff" stroke="#2e7d32" stroke-width="1.8" stroke-dasharray="8,5"/>
+<rect x="1430" y="81" width="448.0" height="24" rx="4" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.2"/>
+<text x="1438" y="98" font-size="14" fill="#1b5e20" text-anchor="start" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">三、光敏检测与 A/D 转换模块 (LDR + ADC0832)</text>
+<line x1="1505" y1="165" x2="1505" y2="152" stroke="#c62828" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="1496" y1="152" x2="1514" y2="152" stroke="#c62828" stroke-width="2.6" stroke-linecap="round"/>
+<text x="1505" y="146" font-size="12.5" fill="#c62828" text-anchor="middle" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">+5V</text>
+<line x1="1505" y1="165" x2="1505" y2="195" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="1505" cy="222" r="22" fill="#fffde7" stroke="#2e7d32" stroke-width="2.2"/>
+<rect x="1499" y="206" width="12" height="32" fill="#ffe082" stroke="#b71c1c" stroke-width="1.8"/>
+<line x1="1465" y1="204" x2="1480" y2="214" stroke="#f57c00" stroke-width="1.8" stroke-linecap="round"/>
+<polygon points="1482,216 1474,215 1478,209" fill="#f57c00"/>
+<line x1="1465" y1="220" x2="1480" y2="230" stroke="#f57c00" stroke-width="1.8" stroke-linecap="round"/>
+<polygon points="1482,232 1474,231 1478,225" fill="#f57c00"/>
+<text x="1534" y="214" font-size="12" fill="#1b5e20" text-anchor="start" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">LDR1 (GL5528)</text>
+<text x="1534" y="230" font-size="11" fill="#2e7d32" text-anchor="start" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">Proteus: TORCH_LDR</text>
+<line x1="1505" y1="244" x2="1505" y2="315" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="1505" cy="278" r="4" fill="#155724"/>
+<rect x="1498.5" y="315" width="13" height="46" fill="#fffde7" stroke="#b71c1c" stroke-width="2" rx="1"/>
+<line x1="1483" y1="338" x2="1496" y2="338" stroke="#155724" stroke-width="2.0" stroke-linecap="round"/>
+<polygon points="1497,338 1490,334 1490,342" fill="#b71c1c"/>
+<text x="1517" y="335" font-size="11.8" fill="#222" text-anchor="start" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">RV1</text>
+<text x="1517" y="350" font-size="11.2" fill="#444" text-anchor="start" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">10kΩ(光敏分压)</text>
+<polyline points="1483,338 1470,338 1470,376 1505,376" stroke="#155724" stroke-width="2.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="1505" y1="361" x2="1505" y2="396" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="1505" cy="376" r="4" fill="#155724"/>
+<line x1="1505" y1="396" x2="1505" y2="406" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="1494" y1="406" x2="1516" y2="406" stroke="#155724" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="1498" y1="411" x2="1512" y2="411" stroke="#155724" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="1501.5" y1="416" x2="1508.5" y2="416" stroke="#155724" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1505" y1="278" x2="1658" y2="278" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="1612" cy="278" r="4" fill="#155724"/>
+<line x1="1612" y1="278" x2="1612" y2="332" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="1601" y1="332" x2="1623" y2="332" stroke="#1565c0" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="1601" y1="340" x2="1623" y2="340" stroke="#1565c0" stroke-width="2.6" stroke-linecap="round"/>
+<text x="1627" y="335" font-size="11.8" fill="#222" text-anchor="start" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">C5</text>
+<text x="1627" y="349" font-size="11.2" fill="#444" text-anchor="start" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">0.1μF</text>
+<line x1="1612" y1="340" x2="1612" y2="396" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="1612" y1="396" x2="1612" y2="406" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="1601" y1="406" x2="1623" y2="406" stroke="#155724" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="1605" y1="411" x2="1619" y2="411" stroke="#155724" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="1608.5" y1="416" x2="1615.5" y2="416" stroke="#155724" stroke-width="1.8" stroke-linecap="round"/>
+<text x="1560" y="268" font-size="12" fill="#1b5e20" text-anchor="middle" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">V_LIGHT</text>
+<rect x="1720" y="218" width="136" height="176" rx="5" fill="#fff8e1" stroke="#0d47a1" stroke-width="2.4"/>
+<text x="1788" y="294" font-size="14" fill="#0d47a1" text-anchor="middle" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">U2</text>
+<text x="1788" y="316" font-size="14" fill="#0d47a1" text-anchor="middle" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">ADC0832</text>
+<text x="1788" y="336" font-size="11.5" fill="#555" text-anchor="middle" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">8位串行A/D</text>
+<line x1="1692" y1="246" x2="1720" y2="246" stroke="#155724" stroke-width="2.0" stroke-linecap="round"/>
+<text x="1712" y="242" font-size="10.5" fill="#555" text-anchor="end" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">1</text>
+<text x="1728" y="250" font-size="11.5" fill="#222" text-anchor="start" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">CS</text>
+<line x1="1692" y1="278" x2="1720" y2="278" stroke="#155724" stroke-width="2.0" stroke-linecap="round"/>
+<text x="1712" y="274" font-size="10.5" fill="#555" text-anchor="end" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">2</text>
+<text x="1728" y="282" font-size="11.5" fill="#222" text-anchor="start" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">CH0</text>
+<line x1="1692" y1="316" x2="1720" y2="316" stroke="#155724" stroke-width="2.0" stroke-linecap="round"/>
+<text x="1712" y="312" font-size="10.5" fill="#555" text-anchor="end" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">3</text>
+<text x="1728" y="320" font-size="11.5" fill="#222" text-anchor="start" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">CH1</text>
+<line x1="1692" y1="356" x2="1720" y2="356" stroke="#155724" stroke-width="2.0" stroke-linecap="round"/>
+<text x="1712" y="352" font-size="10.5" fill="#555" text-anchor="end" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">4</text>
+<text x="1728" y="360" font-size="11.5" fill="#222" text-anchor="start" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">GND</text>
+<line x1="1856" y1="246" x2="1894" y2="246" stroke="#155724" stroke-width="2.0" stroke-linecap="round"/>
+<text x="1864" y="242" font-size="10.5" fill="#555" text-anchor="start" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">8</text>
+<text x="1848" y="250" font-size="11.5" fill="#222" text-anchor="end" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">VCC</text>
+<line x1="1856" y1="278" x2="1894" y2="278" stroke="#155724" stroke-width="2.0" stroke-linecap="round"/>
+<text x="1864" y="274" font-size="10.5" fill="#555" text-anchor="start" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">7</text>
+<text x="1848" y="282" font-size="11.5" fill="#222" text-anchor="end" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">CLK</text>
+<line x1="1856" y1="316" x2="1894" y2="316" stroke="#155724" stroke-width="2.0" stroke-linecap="round"/>
+<text x="1864" y="312" font-size="10.5" fill="#555" text-anchor="start" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">6</text>
+<text x="1848" y="320" font-size="11.5" fill="#222" text-anchor="end" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">DO</text>
+<line x1="1856" y1="356" x2="1894" y2="356" stroke="#155724" stroke-width="2.0" stroke-linecap="round"/>
+<text x="1864" y="352" font-size="10.5" fill="#555" text-anchor="start" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">5</text>
+<text x="1848" y="360" font-size="11.5" fill="#222" text-anchor="end" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">DI</text>
+<line x1="1658" y1="278" x2="1692" y2="278" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<polyline points="1692,316 1672,316 1672,356 1692,356" stroke="#155724" stroke-width="2.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1672" cy="356" r="4" fill="#155724"/>
+<line x1="1672" y1="356" x2="1672" y2="396" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="1672" y1="396" x2="1672" y2="406" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="1661" y1="406" x2="1683" y2="406" stroke="#155724" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="1665" y1="411" x2="1679" y2="411" stroke="#155724" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="1668.5" y1="416" x2="1675.5" y2="416" stroke="#155724" stroke-width="1.8" stroke-linecap="round"/>
+<polyline points="1692,246 1670,246 1670,178 1894,178" stroke="#155724" stroke-width="2.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="1894,178 1903,167.5 2016,167.5 2016,188.5 1903,188.5" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="1907" y="182.2" font-size="11.2" fill="#1b5e20" text-anchor="start" font-weight="bold" font-family="Consolas, Microsoft YaHei, monospace">ADC_CS (P1.0)</text>
+<line x1="1894" y1="246" x2="1894" y2="233" stroke="#c62828" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="1885" y1="233" x2="1903" y2="233" stroke="#c62828" stroke-width="2.6" stroke-linecap="round"/>
+<text x="1894" y="227" font-size="12.5" fill="#c62828" text-anchor="middle" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">+5V</text>
+<polygon points="1894,278 1903,267.5 2016,267.5 2016,288.5 1903,288.5" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="1907" y="282.2" font-size="11.2" fill="#1b5e20" text-anchor="start" font-weight="bold" font-family="Consolas, Microsoft YaHei, monospace">ADC_CLK (P1.1)</text>
+<polygon points="1894,316 1903,305.5 2016,305.5 2016,326.5 1903,326.5" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="1907" y="320.2" font-size="11.2" fill="#1b5e20" text-anchor="start" font-weight="bold" font-family="Consolas, Microsoft YaHei, monospace">ADC_DO (P1.3)</text>
+<polygon points="1894,356 1903,345.5 2016,345.5 2016,366.5 1903,366.5" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="1907" y="360.2" font-size="11.2" fill="#1b5e20" text-anchor="start" font-weight="bold" font-family="Consolas, Microsoft YaHei, monospace">ADC_DI (P1.2)</text>
+<rect x="1436" y="446" width="620" height="82" rx="5" fill="#e8f5e9" stroke="#66bb6a" stroke-width="1.2"/>
+<text x="1448" y="467" font-size="12" fill="#1b5e20" text-anchor="start" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">光照检测逻辑（光强与电压正相关，与任务书完全一致）：</text>
+<text x="1448" y="487" font-size="11.4" fill="#222" text-anchor="start" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">• 白天强光：LDR 阻值小 (≈2kΩ) → V_LIGHT 高 (≈4.17V, ADC≈213) &gt; 阈值 → 禁止开灯</text>
+<text x="1448" y="506" font-size="11.4" fill="#222" text-anchor="start" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">• 夜晚暗光：LDR 阻值大 (≈50kΩ) → V_LIGHT 低 (≈0.83V, ADC≈42) &lt; 阈值 → 允许声音触发</text>
+<text x="1448" y="523" font-size="11.3" fill="#1b5e20" text-anchor="start" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">• Proteus 中双击/点击 TORCH_LDR 旁手电筒的 +/- 按钮即可实时模拟白天与夜晚光照变化！</text>
+<rect x="28" y="566" width="574" height="744" rx="8" fill="#ffffff" stroke="#00695c" stroke-width="1.8" stroke-dasharray="8,5"/>
+<rect x="38" y="553" width="434.5" height="24" rx="4" fill="#e0f2f1" stroke="#00695c" stroke-width="1.2"/>
+<text x="46" y="570" font-size="14" fill="#004d40" text-anchor="start" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">六、人机交互模块 (LCD1602 显示 + 延时/阈值按键)</text>
+<rect x="64" y="612" width="322" height="300" rx="6" fill="#e0f2f1" stroke="#00695c" stroke-width="2.4"/>
+<rect x="86" y="632" width="278" height="76" rx="4" fill="#c8e6c9" stroke="#2e7d32" stroke-width="1.8"/>
+<text x="225" y="660" font-size="15" fill="#1b5e20" text-anchor="middle" font-weight="bold" font-family="Consolas, monospace">L:045  TH:120  S:1</text>
+<text x="225" y="690" font-size="15" fill="#1b5e20" text-anchor="middle" font-weight="bold" font-family="Consolas, monospace">TIME:45s   LAMP:ON</text>
+<text x="225" y="734" font-size="13.2" fill="#004d40" text-anchor="middle" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">LCD1 (LM016L / LCD1602)</text>
+<text x="225" y="753" font-size="11.2" fill="#333" text-anchor="middle" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">实时显示光照值、阈值、倒计时与开关状态</text>
+<line x1="386" y1="782" x2="438" y2="782" stroke="#155724" stroke-width="2.0" stroke-linecap="round"/>
+<text x="378" y="786" font-size="11" fill="#222" text-anchor="end" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">4  RS</text>
+<polygon points="438,782 447,771.5 584,771.5 584,792.5 447,792.5" fill="#e0f2f1" stroke="#00695c" stroke-width="1.5"/>
+<text x="451" y="786.2" font-size="11.2" fill="#004d40" text-anchor="start" font-weight="bold" font-family="Consolas, Microsoft YaHei, monospace">LCD_RS (P2.0)</text>
+<line x1="386" y1="810" x2="438" y2="810" stroke="#155724" stroke-width="2.0" stroke-linecap="round"/>
+<text x="378" y="814" font-size="11" fill="#222" text-anchor="end" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">5  RW</text>
+<polygon points="438,810 447,799.5 584,799.5 584,820.5 447,820.5" fill="#e0f2f1" stroke="#00695c" stroke-width="1.5"/>
+<text x="451" y="814.2" font-size="11.2" fill="#004d40" text-anchor="start" font-weight="bold" font-family="Consolas, Microsoft YaHei, monospace">LCD_RW (P2.1)</text>
+<line x1="386" y1="838" x2="438" y2="838" stroke="#155724" stroke-width="2.0" stroke-linecap="round"/>
+<text x="378" y="842" font-size="11" fill="#222" text-anchor="end" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">6  E</text>
+<polygon points="438,838 447,827.5 584,827.5 584,848.5 447,848.5" fill="#e0f2f1" stroke="#00695c" stroke-width="1.5"/>
+<text x="451" y="842.2" font-size="11.2" fill="#004d40" text-anchor="start" font-weight="bold" font-family="Consolas, Microsoft YaHei, monospace">LCD_E  (P2.2)</text>
+<line x1="386" y1="872" x2="438" y2="872" stroke="#0277bd" stroke-width="3.6" stroke-linecap="round"/>
+<text x="378" y="876" font-size="11" fill="#222" text-anchor="end" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">7-14</text>
+<polygon points="438,872 447,861.5 584,861.5 584,882.5 447,882.5" fill="#e0f2f1" stroke="#00695c" stroke-width="1.5"/>
+<text x="451" y="876.2" font-size="11.2" fill="#004d40" text-anchor="start" font-weight="bold" font-family="Consolas, Microsoft YaHei, monospace">D0~D7 (P0.0~P0.7)</text>
+<text x="110" y="902" font-size="10.5" fill="#222" text-anchor="middle" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">1 VSS</text>
+<text x="182" y="902" font-size="10.5" fill="#222" text-anchor="middle" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">2 VDD</text>
+<text x="254" y="902" font-size="10.5" fill="#222" text-anchor="middle" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">3 VEE</text>
+<line x1="110" y1="912" x2="110" y2="1020" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="110" y1="1020" x2="110" y2="1030" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="99" y1="1030" x2="121" y2="1030" stroke="#155724" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="103" y1="1035" x2="117" y2="1035" stroke="#155724" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="106.5" y1="1040" x2="113.5" y2="1040" stroke="#155724" stroke-width="1.8" stroke-linecap="round"/>
+<polyline points="182,912 182,976 206,976" stroke="#c62828" stroke-width="2.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="206" y1="976" x2="206" y2="963" stroke="#c62828" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="197" y1="963" x2="215" y2="963" stroke="#c62828" stroke-width="2.6" stroke-linecap="round"/>
+<text x="206" y="957" font-size="12.5" fill="#c62828" text-anchor="middle" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">+5V</text>
+<polyline points="254,912 254,1002 308,1002" stroke="#155724" stroke-width="2.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="330" y1="962" x2="330" y2="949" stroke="#c62828" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="321" y1="949" x2="339" y2="949" stroke="#c62828" stroke-width="2.6" stroke-linecap="round"/>
+<text x="330" y="943" font-size="12.5" fill="#c62828" text-anchor="middle" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">+5V</text>
+<line x1="330" y1="962" x2="330" y2="979" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<rect x="323.5" y="979" width="13" height="46" fill="#fffde7" stroke="#b71c1c" stroke-width="2" rx="1"/>
+<line x1="308" y1="1002" x2="321" y2="1002" stroke="#155724" stroke-width="2.0" stroke-linecap="round"/>
+<polygon points="322,1002 315,998 315,1006" fill="#b71c1c"/>
+<text x="342" y="999" font-size="11.8" fill="#222" text-anchor="start" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">RV3</text>
+<text x="342" y="1014" font-size="11.2" fill="#444" text-anchor="start" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">10kΩ(对比度)</text>
+<line x1="330" y1="1025" x2="330" y2="1042" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="330" y1="1042" x2="330" y2="1052" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="319" y1="1052" x2="341" y2="1052" stroke="#155724" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="323" y1="1057" x2="337" y2="1057" stroke="#155724" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="326.5" y1="1062" x2="333.5" y2="1062" stroke="#155724" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="48" y1="1082" x2="582" y2="1082" stroke="#b2dfdb" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="6,4"/>
+<text x="58" y="1104" font-size="12" fill="#004d40" text-anchor="start" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">独立按键（延时 30~60s 与光照阈值设定，覆盖加分项）+ 运行指示灯：</text>
+<polygon points="98,1138 107,1127.5 214,1127.5 214,1148.5 107,1148.5" fill="#e0f2f1" stroke="#00695c" stroke-width="1.5"/>
+<text x="111" y="1142.2" font-size="11.2" fill="#004d40" text-anchor="start" font-weight="bold" font-family="Consolas, Microsoft YaHei, monospace">KEY_SET (P3.4)</text>
+<line x1="98" y1="1149" x2="98" y2="1192" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="98" cy="1192" r="3" fill="#fff" stroke="#333" stroke-width="1.8"/>
+<circle cx="98" cy="1214" r="3" fill="#fff" stroke="#333" stroke-width="1.8"/>
+<line x1="89" y1="1192" x2="89" y2="1214" stroke="#333" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="83" y1="1203" x2="89" y2="1203" stroke="#333" stroke-width="2.2" stroke-linecap="round"/>
+<text x="109" y="1201" font-size="11.5" fill="#222" text-anchor="start" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">K1</text>
+<text x="109" y="1215" font-size="11" fill="#555" text-anchor="start" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">设置/切换</text>
+<line x1="98" y1="1215" x2="98" y2="1262" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="98" y1="1262" x2="98" y2="1272" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="87" y1="1272" x2="109" y2="1272" stroke="#155724" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="91" y1="1277" x2="105" y2="1277" stroke="#155724" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="94.5" y1="1282" x2="101.5" y2="1282" stroke="#155724" stroke-width="1.8" stroke-linecap="round"/>
+<polygon points="232,1138 241,1127.5 348,1127.5 348,1148.5 241,1148.5" fill="#e0f2f1" stroke="#00695c" stroke-width="1.5"/>
+<text x="245" y="1142.2" font-size="11.2" fill="#004d40" text-anchor="start" font-weight="bold" font-family="Consolas, Microsoft YaHei, monospace">KEY_ADD (P3.5)</text>
+<line x1="232" y1="1149" x2="232" y2="1192" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="232" cy="1192" r="3" fill="#fff" stroke="#333" stroke-width="1.8"/>
+<circle cx="232" cy="1214" r="3" fill="#fff" stroke="#333" stroke-width="1.8"/>
+<line x1="223" y1="1192" x2="223" y2="1214" stroke="#333" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="217" y1="1203" x2="223" y2="1203" stroke="#333" stroke-width="2.2" stroke-linecap="round"/>
+<text x="243" y="1201" font-size="11.5" fill="#222" text-anchor="start" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">K2</text>
+<text x="243" y="1215" font-size="11" fill="#555" text-anchor="start" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">数值加 (+)</text>
+<line x1="232" y1="1215" x2="232" y2="1262" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="232" y1="1262" x2="232" y2="1272" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="221" y1="1272" x2="243" y2="1272" stroke="#155724" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="225" y1="1277" x2="239" y2="1277" stroke="#155724" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="228.5" y1="1282" x2="235.5" y2="1282" stroke="#155724" stroke-width="1.8" stroke-linecap="round"/>
+<polygon points="366,1138 375,1127.5 482,1127.5 482,1148.5 375,1148.5" fill="#e0f2f1" stroke="#00695c" stroke-width="1.5"/>
+<text x="379" y="1142.2" font-size="11.2" fill="#004d40" text-anchor="start" font-weight="bold" font-family="Consolas, Microsoft YaHei, monospace">KEY_SUB (P3.6)</text>
+<line x1="366" y1="1149" x2="366" y2="1192" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="366" cy="1192" r="3" fill="#fff" stroke="#333" stroke-width="1.8"/>
+<circle cx="366" cy="1214" r="3" fill="#fff" stroke="#333" stroke-width="1.8"/>
+<line x1="357" y1="1192" x2="357" y2="1214" stroke="#333" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="351" y1="1203" x2="357" y2="1203" stroke="#333" stroke-width="2.2" stroke-linecap="round"/>
+<text x="377" y="1201" font-size="11.5" fill="#222" text-anchor="start" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">K3</text>
+<text x="377" y="1215" font-size="11" fill="#555" text-anchor="start" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">数值减 (-)</text>
+<line x1="366" y1="1215" x2="366" y2="1262" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="366" y1="1262" x2="366" y2="1272" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="355" y1="1272" x2="377" y2="1272" stroke="#155724" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="359" y1="1277" x2="373" y2="1277" stroke="#155724" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="362.5" y1="1282" x2="369.5" y2="1282" stroke="#155724" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="532" y1="1148" x2="532" y2="1135" stroke="#c62828" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="523" y1="1135" x2="541" y2="1135" stroke="#c62828" stroke-width="2.6" stroke-linecap="round"/>
+<text x="532" y="1129" font-size="12.5" fill="#c62828" text-anchor="middle" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">+5V</text>
+<line x1="532" y1="1148" x2="532" y2="1158" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<rect x="525.5" y="1159.0" width="13" height="40" fill="#fffde7" stroke="#b71c1c" stroke-width="2" rx="1"/>
+<text x="543" y="1177" font-size="11.8" fill="#222" text-anchor="start" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">R16</text>
+<text x="543" y="1191" font-size="11.2" fill="#444" text-anchor="start" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">1kΩ</text>
+<line x1="532" y1="1199" x2="532" y2="1222" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<polygon points="524.5,1222.5 539.5,1222.5 532,1237.5" fill="#ffb300" stroke="#b71c1c" stroke-width="1.8"/>
+<line x1="524.5" y1="1237.5" x2="539.5" y2="1237.5" stroke="#b71c1c" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="541" y1="1226" x2="548" y2="1220" stroke="#e65100" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="543" y1="1232" x2="550" y2="1226" stroke="#e65100" stroke-width="1.5" stroke-linecap="round"/>
+<text x="552" y="1229" font-size="11.5" fill="#222" text-anchor="start" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">D5</text>
+<text x="552" y="1243" font-size="10.8" fill="#444" text-anchor="start" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">状态</text>
+<line x1="532" y1="1238" x2="532" y2="1274" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<polygon points="532,1274 523,1263.5 428,1263.5 428,1284.5 523,1284.5" fill="#fff8e1" stroke="#f57f17" stroke-width="1.5"/>
+<text x="519" y="1278.2" font-size="11.2" fill="#e65100" text-anchor="end" font-weight="bold" font-family="Consolas, Microsoft YaHei, monospace">LED_ST(P1.5)</text>
+<rect x="622" y="566" width="736" height="744" rx="8" fill="#ffffff" stroke="#1a237e" stroke-width="1.8" stroke-dasharray="8,5"/>
+<rect x="632" y="553" width="448.0" height="24" rx="4" fill="#e8eaf6" stroke="#1a237e" stroke-width="1.2"/>
+<text x="640" y="570" font-size="14" fill="#1a237e" text-anchor="start" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">四、单片机主控最小系统 (STC89C52 / AT89C52)</text>
+<rect x="890" y="642" width="214" height="592" rx="6" fill="#fff8e1" stroke="#1a237e" stroke-width="2.8"/>
+<path d="M 979.0 642 A 18 18 0 0 0 1015.0 642" fill="#e8eaf6" stroke="#1a237e" stroke-width="2"/>
+<text x="997.0" y="887" font-size="20" fill="#1a237e" text-anchor="middle" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">U4</text>
+<text x="997.0" y="917" font-size="20" fill="#1a237e" text-anchor="middle" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">STC89C52</text>
+<text x="997.0" y="942" font-size="13" fill="#3949ab" text-anchor="middle" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">(Proteus: AT89C52)</text>
+<text x="997.0" y="974" font-size="12" fill="#555" text-anchor="middle" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">主控逻辑 / 滤波 / 延时</text>
+<line x1="856" y1="666" x2="890" y2="666" stroke="#155724" stroke-width="2.0" stroke-linecap="round"/>
+<text x="882" y="662" font-size="10.2" fill="#555" text-anchor="end" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">1</text>
+<text x="898" y="670" font-size="11.2" fill="#222" text-anchor="start" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">P1.0</text>
+<polygon points="856,666 847,655.5 750,655.5 750,676.5 847,676.5" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="843" y="670.2" font-size="11.2" fill="#1b5e20" text-anchor="end" font-weight="bold" font-family="Consolas, Microsoft YaHei, monospace">ADC_CS</text>
+<line x1="856" y1="692" x2="890" y2="692" stroke="#155724" stroke-width="2.0" stroke-linecap="round"/>
+<text x="882" y="688" font-size="10.2" fill="#555" text-anchor="end" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">2</text>
+<text x="898" y="696" font-size="11.2" fill="#222" text-anchor="start" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">P1.1</text>
+<polygon points="856,692 847,681.5 750,681.5 750,702.5 847,702.5" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="843" y="696.2" font-size="11.2" fill="#1b5e20" text-anchor="end" font-weight="bold" font-family="Consolas, Microsoft YaHei, monospace">ADC_CLK</text>
+<line x1="856" y1="718" x2="890" y2="718" stroke="#155724" stroke-width="2.0" stroke-linecap="round"/>
+<text x="882" y="714" font-size="10.2" fill="#555" text-anchor="end" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">3</text>
+<text x="898" y="722" font-size="11.2" fill="#222" text-anchor="start" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">P1.2</text>
+<polygon points="856,718 847,707.5 750,707.5 750,728.5 847,728.5" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="843" y="722.2" font-size="11.2" fill="#1b5e20" text-anchor="end" font-weight="bold" font-family="Consolas, Microsoft YaHei, monospace">ADC_DI</text>
+<line x1="856" y1="744" x2="890" y2="744" stroke="#155724" stroke-width="2.0" stroke-linecap="round"/>
+<text x="882" y="740" font-size="10.2" fill="#555" text-anchor="end" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">4</text>
+<text x="898" y="748" font-size="11.2" fill="#222" text-anchor="start" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">P1.3</text>
+<polygon points="856,744 847,733.5 750,733.5 750,754.5 847,754.5" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="843" y="748.2" font-size="11.2" fill="#1b5e20" text-anchor="end" font-weight="bold" font-family="Consolas, Microsoft YaHei, monospace">ADC_DO</text>
+<line x1="856" y1="770" x2="890" y2="770" stroke="#155724" stroke-width="2.0" stroke-linecap="round"/>
+<text x="882" y="766" font-size="10.2" fill="#555" text-anchor="end" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">5</text>
+<text x="898" y="774" font-size="11.2" fill="#222" text-anchor="start" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">P1.4</text>
+<polygon points="856,770 847,759.5 750,759.5 750,780.5 847,780.5" fill="#ffebee" stroke="#c62828" stroke-width="1.5"/>
+<text x="843" y="774.2" font-size="11.2" fill="#b71c1c" text-anchor="end" font-weight="bold" font-family="Consolas, Microsoft YaHei, monospace">RELAY_CTRL</text>
+<line x1="856" y1="796" x2="890" y2="796" stroke="#155724" stroke-width="2.0" stroke-linecap="round"/>
+<text x="882" y="792" font-size="10.2" fill="#555" text-anchor="end" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">6</text>
+<text x="898" y="800" font-size="11.2" fill="#222" text-anchor="start" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">P1.5</text>
+<polygon points="856,796 847,785.5 750,785.5 750,806.5 847,806.5" fill="#fff8e1" stroke="#f57f17" stroke-width="1.5"/>
+<text x="843" y="800.2" font-size="11.2" fill="#e65100" text-anchor="end" font-weight="bold" font-family="Consolas, Microsoft YaHei, monospace">LED_ST</text>
+<line x1="856" y1="906" x2="890" y2="906" stroke="#155724" stroke-width="2.0" stroke-linecap="round"/>
+<text x="882" y="902" font-size="10.2" fill="#555" text-anchor="end" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">9</text>
+<text x="898" y="910" font-size="11.2" fill="#222" text-anchor="start" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">RST</text>
+<line x1="856" y1="986" x2="890" y2="986" stroke="#155724" stroke-width="2.0" stroke-linecap="round"/>
+<text x="882" y="982" font-size="10.2" fill="#555" text-anchor="end" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">12</text>
+<text x="898" y="990" font-size="11.2" fill="#222" text-anchor="start" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">P3.2/INT0</text>
+<polygon points="856,986 847,975.5 750,975.5 750,996.5 847,996.5" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="1.5"/>
+<text x="843" y="990.2" font-size="11.2" fill="#4a148c" text-anchor="end" font-weight="bold" font-family="Consolas, Microsoft YaHei, monospace">SOUND_TRIG</text>
+<line x1="856" y1="1014" x2="890" y2="1014" stroke="#155724" stroke-width="2.0" stroke-linecap="round"/>
+<text x="882" y="1010" font-size="10.2" fill="#555" text-anchor="end" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">14</text>
+<text x="898" y="1018" font-size="11.2" fill="#222" text-anchor="start" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">P3.4</text>
+<polygon points="856,1014 847,1003.5 750,1003.5 750,1024.5 847,1024.5" fill="#e0f2f1" stroke="#00695c" stroke-width="1.5"/>
+<text x="843" y="1018.2" font-size="11.2" fill="#004d40" text-anchor="end" font-weight="bold" font-family="Consolas, Microsoft YaHei, monospace">KEY_SET</text>
+<line x1="856" y1="1042" x2="890" y2="1042" stroke="#155724" stroke-width="2.0" stroke-linecap="round"/>
+<text x="882" y="1038" font-size="10.2" fill="#555" text-anchor="end" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">15</text>
+<text x="898" y="1046" font-size="11.2" fill="#222" text-anchor="start" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">P3.5</text>
+<polygon points="856,1042 847,1031.5 750,1031.5 750,1052.5 847,1052.5" fill="#e0f2f1" stroke="#00695c" stroke-width="1.5"/>
+<text x="843" y="1046.2" font-size="11.2" fill="#004d40" text-anchor="end" font-weight="bold" font-family="Consolas, Microsoft YaHei, monospace">KEY_ADD</text>
+<line x1="856" y1="1070" x2="890" y2="1070" stroke="#155724" stroke-width="2.0" stroke-linecap="round"/>
+<text x="882" y="1066" font-size="10.2" fill="#555" text-anchor="end" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">16</text>
+<text x="898" y="1074" font-size="11.2" fill="#222" text-anchor="start" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">P3.6</text>
+<polygon points="856,1070 847,1059.5 750,1059.5 750,1080.5 847,1080.5" fill="#e0f2f1" stroke="#00695c" stroke-width="1.5"/>
+<text x="843" y="1074.2" font-size="11.2" fill="#004d40" text-anchor="end" font-weight="bold" font-family="Consolas, Microsoft YaHei, monospace">KEY_SUB</text>
+<line x1="856" y1="1134" x2="890" y2="1134" stroke="#155724" stroke-width="2.0" stroke-linecap="round"/>
+<text x="882" y="1130" font-size="10.2" fill="#555" text-anchor="end" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">18</text>
+<text x="898" y="1138" font-size="11.2" fill="#222" text-anchor="start" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">XTAL2</text>
+<line x1="856" y1="1174" x2="890" y2="1174" stroke="#155724" stroke-width="2.0" stroke-linecap="round"/>
+<text x="882" y="1170" font-size="10.2" fill="#555" text-anchor="end" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">19</text>
+<text x="898" y="1178" font-size="11.2" fill="#222" text-anchor="start" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">XTAL1</text>
+<line x1="856" y1="1212" x2="890" y2="1212" stroke="#155724" stroke-width="2.0" stroke-linecap="round"/>
+<text x="882" y="1208" font-size="10.2" fill="#555" text-anchor="end" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">20</text>
+<text x="898" y="1216" font-size="11.2" fill="#222" text-anchor="start" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">GND</text>
+<line x1="768" y1="906" x2="856" y2="906" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="768" cy="906" r="4" fill="#155724"/>
+<line x1="768" y1="842" x2="768" y2="829" stroke="#c62828" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="759" y1="829" x2="777" y2="829" stroke="#c62828" stroke-width="2.6" stroke-linecap="round"/>
+<text x="768" y="823" font-size="12.5" fill="#c62828" text-anchor="middle" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">+5V</text>
+<line x1="768" y1="842" x2="768" y2="868" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="757" y1="868" x2="779" y2="868" stroke="#1565c0" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="757" y1="876" x2="779" y2="876" stroke="#1565c0" stroke-width="2.6" stroke-linecap="round"/>
+<text x="757" y="864" font-size="12" fill="#c62828" text-anchor="middle" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">+</text>
+<text x="783" y="871" font-size="11.8" fill="#222" text-anchor="start" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">C12</text>
+<text x="783" y="885" font-size="11.2" fill="#444" text-anchor="start" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">10μF</text>
+<line x1="768" y1="876" x2="768" y2="906" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="768" y1="906" x2="768" y2="912" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<rect x="761.5" y="913.0" width="13" height="34" fill="#fffde7" stroke="#b71c1c" stroke-width="2" rx="1"/>
+<text x="779" y="928" font-size="11.8" fill="#222" text-anchor="start" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">R11</text>
+<text x="779" y="942" font-size="11.2" fill="#444" text-anchor="start" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">10kΩ</text>
+<line x1="768" y1="947" x2="768" y2="956" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="768" y1="956" x2="768" y2="966" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="757" y1="966" x2="779" y2="966" stroke="#155724" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="761" y1="971" x2="775" y2="971" stroke="#155724" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="764.5" y1="976" x2="771.5" y2="976" stroke="#155724" stroke-width="1.8" stroke-linecap="round"/>
+<polyline points="768,848 704,848 704,862" stroke="#155724" stroke-width="2.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="704" cy="862" r="3" fill="#fff" stroke="#333" stroke-width="1.8"/>
+<circle cx="704" cy="884" r="3" fill="#fff" stroke="#333" stroke-width="1.8"/>
+<line x1="695" y1="862" x2="695" y2="884" stroke="#333" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="689" y1="873" x2="695" y2="873" stroke="#333" stroke-width="2.2" stroke-linecap="round"/>
+<text x="685" y="871" font-size="11.5" fill="#222" text-anchor="end" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">S_RST</text>
+<text x="685" y="885" font-size="11" fill="#555" text-anchor="end" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">手动复位</text>
+<polyline points="704,884 704,906 768,906" stroke="#155724" stroke-width="2.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="768" cy="848" r="4" fill="#155724"/>
+<line x1="744" y1="1134" x2="856" y2="1134" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="744" y1="1174" x2="856" y2="1174" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="800" cy="1134" r="4" fill="#155724"/>
+<circle cx="800" cy="1174" r="4" fill="#155724"/>
+<line x1="800" y1="1134" x2="800" y2="1144" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="789" y1="1144" x2="811" y2="1144" stroke="#1565c0" stroke-width="2.2" stroke-linecap="round"/>
+<rect x="791" y="1148" width="18" height="10" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.8"/>
+<line x1="789" y1="1162" x2="811" y2="1162" stroke="#1565c0" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="800" y1="1162" x2="800" y2="1174" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<text x="816" y="1114" font-size="10.8" fill="#1565c0" text-anchor="middle" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">X1 11.0592MHz</text>
+<line x1="720" y1="1123" x2="720" y2="1145" stroke="#1565c0" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="728" y1="1123" x2="728" y2="1145" stroke="#1565c0" stroke-width="2.6" stroke-linecap="round"/>
+<text x="724" y="1117" font-size="11.5" fill="#222" text-anchor="middle" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">C10 30pF</text>
+<line x1="720" y1="1163" x2="720" y2="1185" stroke="#1565c0" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="728" y1="1163" x2="728" y2="1185" stroke="#1565c0" stroke-width="2.6" stroke-linecap="round"/>
+<text x="724" y="1199" font-size="11.5" fill="#222" text-anchor="middle" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">C11 30pF</text>
+<line x1="720" y1="1134" x2="690" y2="1134" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="720" y1="1174" x2="690" y2="1174" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="690" y1="1134" x2="690" y2="1212" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="690" y1="1212" x2="690" y2="1222" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="679" y1="1222" x2="701" y2="1222" stroke="#155724" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="683" y1="1227" x2="697" y2="1227" stroke="#155724" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="686.5" y1="1232" x2="693.5" y2="1232" stroke="#155724" stroke-width="1.8" stroke-linecap="round"/>
+<polyline points="856,1212 826,1212 826,1230" stroke="#155724" stroke-width="2.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="826" y1="1230" x2="826" y2="1240" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="815" y1="1240" x2="837" y2="1240" stroke="#155724" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="819" y1="1245" x2="833" y2="1245" stroke="#155724" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="822.5" y1="1250" x2="829.5" y2="1250" stroke="#155724" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1104" y1="676" x2="1138" y2="676" stroke="#155724" stroke-width="2.0" stroke-linecap="round"/>
+<text x="1112" y="672" font-size="10.2" fill="#555" text-anchor="start" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">40</text>
+<text x="1096" y="680" font-size="11.2" fill="#222" text-anchor="end" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">VCC</text>
+<line x1="1104" y1="712" x2="1138" y2="712" stroke="#155724" stroke-width="2.0" stroke-linecap="round"/>
+<text x="1112" y="708" font-size="10.2" fill="#555" text-anchor="start" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">31</text>
+<text x="1096" y="716" font-size="11.2" fill="#222" text-anchor="end" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">EA/VPP</text>
+<line x1="1104" y1="760" x2="1138" y2="760" stroke="#155724" stroke-width="2.0" stroke-linecap="round"/>
+<text x="1112" y="756" font-size="10.2" fill="#555" text-anchor="start" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">39</text>
+<text x="1096" y="764" font-size="11.2" fill="#222" text-anchor="end" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">P0.0</text>
+<line x1="1104" y1="788" x2="1138" y2="788" stroke="#155724" stroke-width="2.0" stroke-linecap="round"/>
+<text x="1112" y="784" font-size="10.2" fill="#555" text-anchor="start" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">38</text>
+<text x="1096" y="792" font-size="11.2" fill="#222" text-anchor="end" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">P0.1</text>
+<line x1="1104" y1="816" x2="1138" y2="816" stroke="#155724" stroke-width="2.0" stroke-linecap="round"/>
+<text x="1112" y="812" font-size="10.2" fill="#555" text-anchor="start" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">37</text>
+<text x="1096" y="820" font-size="11.2" fill="#222" text-anchor="end" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">P0.2</text>
+<line x1="1104" y1="844" x2="1138" y2="844" stroke="#155724" stroke-width="2.0" stroke-linecap="round"/>
+<text x="1112" y="840" font-size="10.2" fill="#555" text-anchor="start" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">36</text>
+<text x="1096" y="848" font-size="11.2" fill="#222" text-anchor="end" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">P0.3</text>
+<line x1="1104" y1="872" x2="1138" y2="872" stroke="#155724" stroke-width="2.0" stroke-linecap="round"/>
+<text x="1112" y="868" font-size="10.2" fill="#555" text-anchor="start" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">35</text>
+<text x="1096" y="876" font-size="11.2" fill="#222" text-anchor="end" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">P0.4</text>
+<line x1="1104" y1="900" x2="1138" y2="900" stroke="#155724" stroke-width="2.0" stroke-linecap="round"/>
+<text x="1112" y="896" font-size="10.2" fill="#555" text-anchor="start" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">34</text>
+<text x="1096" y="904" font-size="11.2" fill="#222" text-anchor="end" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">P0.5</text>
+<line x1="1104" y1="928" x2="1138" y2="928" stroke="#155724" stroke-width="2.0" stroke-linecap="round"/>
+<text x="1112" y="924" font-size="10.2" fill="#555" text-anchor="start" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">33</text>
+<text x="1096" y="932" font-size="11.2" fill="#222" text-anchor="end" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">P0.6</text>
+<line x1="1104" y1="956" x2="1138" y2="956" stroke="#155724" stroke-width="2.0" stroke-linecap="round"/>
+<text x="1112" y="952" font-size="10.2" fill="#555" text-anchor="start" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">32</text>
+<text x="1096" y="960" font-size="11.2" fill="#222" text-anchor="end" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">P0.7</text>
+<line x1="1104" y1="1022" x2="1138" y2="1022" stroke="#155724" stroke-width="2.0" stroke-linecap="round"/>
+<text x="1112" y="1018" font-size="10.2" fill="#555" text-anchor="start" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">21</text>
+<text x="1096" y="1026" font-size="11.2" fill="#222" text-anchor="end" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">P2.0</text>
+<polygon points="1138,1022 1147,1011.5 1234,1011.5 1234,1032.5 1147,1032.5" fill="#e0f2f1" stroke="#00695c" stroke-width="1.5"/>
+<text x="1151" y="1026.2" font-size="11.2" fill="#004d40" text-anchor="start" font-weight="bold" font-family="Consolas, Microsoft YaHei, monospace">LCD_RS</text>
+<line x1="1104" y1="1056" x2="1138" y2="1056" stroke="#155724" stroke-width="2.0" stroke-linecap="round"/>
+<text x="1112" y="1052" font-size="10.2" fill="#555" text-anchor="start" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">22</text>
+<text x="1096" y="1060" font-size="11.2" fill="#222" text-anchor="end" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">P2.1</text>
+<polygon points="1138,1056 1147,1045.5 1234,1045.5 1234,1066.5 1147,1066.5" fill="#e0f2f1" stroke="#00695c" stroke-width="1.5"/>
+<text x="1151" y="1060.2" font-size="11.2" fill="#004d40" text-anchor="start" font-weight="bold" font-family="Consolas, Microsoft YaHei, monospace">LCD_RW</text>
+<line x1="1104" y1="1090" x2="1138" y2="1090" stroke="#155724" stroke-width="2.0" stroke-linecap="round"/>
+<text x="1112" y="1086" font-size="10.2" fill="#555" text-anchor="start" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">23</text>
+<text x="1096" y="1094" font-size="11.2" fill="#222" text-anchor="end" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">P2.2</text>
+<polygon points="1138,1090 1147,1079.5 1234,1079.5 1234,1100.5 1147,1100.5" fill="#e0f2f1" stroke="#00695c" stroke-width="1.5"/>
+<text x="1151" y="1094.2" font-size="11.2" fill="#004d40" text-anchor="start" font-weight="bold" font-family="Consolas, Microsoft YaHei, monospace">LCD_E</text>
+<line x1="1104" y1="1146" x2="1138" y2="1146" stroke="#155724" stroke-width="2.0" stroke-linecap="round"/>
+<text x="1112" y="1142" font-size="10.2" fill="#555" text-anchor="start" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">27</text>
+<text x="1096" y="1150" font-size="11.2" fill="#222" text-anchor="end" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">P2.6</text>
+<polygon points="1138,1146 1147,1135.5 1270,1135.5 1270,1156.5 1147,1156.5" fill="#f5f5f5" stroke="#757575" stroke-width="1.5"/>
+<text x="1151" y="1150.2" font-size="11.2" fill="#616161" text-anchor="start" font-weight="bold" font-family="Consolas, Microsoft YaHei, monospace">SCL (预留24C02)</text>
+<line x1="1104" y1="1180" x2="1138" y2="1180" stroke="#155724" stroke-width="2.0" stroke-linecap="round"/>
+<text x="1112" y="1176" font-size="10.2" fill="#555" text-anchor="start" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">28</text>
+<text x="1096" y="1184" font-size="11.2" fill="#222" text-anchor="end" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">P2.7</text>
+<polygon points="1138,1180 1147,1169.5 1270,1169.5 1270,1190.5 1147,1190.5" fill="#f5f5f5" stroke="#757575" stroke-width="1.5"/>
+<text x="1151" y="1184.2" font-size="11.2" fill="#616161" text-anchor="start" font-weight="bold" font-family="Consolas, Microsoft YaHei, monospace">SDA (预留24C02)</text>
+<polyline points="1138,676 1176,676 1176,712 1138,712" stroke="#155724" stroke-width="2.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1176" cy="676" r="4" fill="#c62828"/>
+<line x1="1176" y1="676" x2="1176" y2="663" stroke="#c62828" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="1167" y1="663" x2="1185" y2="663" stroke="#c62828" stroke-width="2.6" stroke-linecap="round"/>
+<text x="1176" y="657" font-size="12.5" fill="#c62828" text-anchor="middle" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">+5V</text>
+<rect x="1216" y="746" width="44" height="224" rx="4" fill="#fffde7" stroke="#b71c1c" stroke-width="2"/>
+<text x="1238" y="850" font-size="12" fill="#b71c1c" text-anchor="middle" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">RP1</text>
+<text x="1238" y="869" font-size="11" fill="#b71c1c" text-anchor="middle" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">10k×8</text>
+<text x="1238" y="887" font-size="10.5" fill="#555" text-anchor="middle" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">上拉排阻</text>
+<line x1="1238" y1="746" x2="1238" y2="733" stroke="#c62828" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="1229" y1="733" x2="1247" y2="733" stroke="#c62828" stroke-width="2.6" stroke-linecap="round"/>
+<text x="1238" y="727" font-size="12.5" fill="#c62828" text-anchor="middle" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">+5V</text>
+<line x1="1138" y1="760" x2="1216" y2="760" stroke="#0277bd" stroke-width="1.8" stroke-linecap="round"/>
+<circle cx="1180" cy="760" r="3.2" fill="#0277bd"/>
+<text x="1160" y="756" font-size="10" fill="#00695c" text-anchor="middle" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">D0</text>
+<line x1="1138" y1="788" x2="1216" y2="788" stroke="#0277bd" stroke-width="1.8" stroke-linecap="round"/>
+<circle cx="1180" cy="788" r="3.2" fill="#0277bd"/>
+<text x="1160" y="784" font-size="10" fill="#00695c" text-anchor="middle" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">D1</text>
+<line x1="1138" y1="816" x2="1216" y2="816" stroke="#0277bd" stroke-width="1.8" stroke-linecap="round"/>
+<circle cx="1180" cy="816" r="3.2" fill="#0277bd"/>
+<text x="1160" y="812" font-size="10" fill="#00695c" text-anchor="middle" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">D2</text>
+<line x1="1138" y1="844" x2="1216" y2="844" stroke="#0277bd" stroke-width="1.8" stroke-linecap="round"/>
+<circle cx="1180" cy="844" r="3.2" fill="#0277bd"/>
+<text x="1160" y="840" font-size="10" fill="#00695c" text-anchor="middle" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">D3</text>
+<line x1="1138" y1="872" x2="1216" y2="872" stroke="#0277bd" stroke-width="1.8" stroke-linecap="round"/>
+<circle cx="1180" cy="872" r="3.2" fill="#0277bd"/>
+<text x="1160" y="868" font-size="10" fill="#00695c" text-anchor="middle" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">D4</text>
+<line x1="1138" y1="900" x2="1216" y2="900" stroke="#0277bd" stroke-width="1.8" stroke-linecap="round"/>
+<circle cx="1180" cy="900" r="3.2" fill="#0277bd"/>
+<text x="1160" y="896" font-size="10" fill="#00695c" text-anchor="middle" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">D5</text>
+<line x1="1138" y1="928" x2="1216" y2="928" stroke="#0277bd" stroke-width="1.8" stroke-linecap="round"/>
+<circle cx="1180" cy="928" r="3.2" fill="#0277bd"/>
+<text x="1160" y="924" font-size="10" fill="#00695c" text-anchor="middle" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">D6</text>
+<line x1="1138" y1="956" x2="1216" y2="956" stroke="#0277bd" stroke-width="1.8" stroke-linecap="round"/>
+<circle cx="1180" cy="956" r="3.2" fill="#0277bd"/>
+<text x="1160" y="952" font-size="10" fill="#00695c" text-anchor="middle" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">D7</text>
+<line x1="1180" y1="760" x2="1180" y2="988" stroke="#0277bd" stroke-width="3.8" stroke-linecap="round"/>
+<polygon points="1180,988 1189,977.5 1334,977.5 1334,998.5 1189,998.5" fill="#e1f5fe" stroke="#0277bd" stroke-width="1.5"/>
+<text x="1193" y="992.2" font-size="11.2" fill="#01579b" text-anchor="start" font-weight="bold" font-family="Consolas, Microsoft YaHei, monospace">P0 BUS → LCD D0~D7</text>
+<rect x="640" y="1256" width="700" height="42" rx="5" fill="#e8eaf6" stroke="#5c6bc0" stroke-width="1.2"/>
+<text x="652" y="1273" font-size="11.1" fill="#1a237e" text-anchor="start" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">设计要点：P0口为开漏输出，必须外接 10kΩ 上拉排阻 RP1 (RESPACK-8)；P1.4 采用低电平触发开灯，防止上电瞬间 IO 高电平误吸合。</text>
+<text x="652" y="1289" font-size="11.1" fill="#3949ab" text-anchor="start" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">预留 P2.6/P2.7 接口可挂接 AT24C02 (EEPROM) 实现掉电保存参数加分项；P3.3 可扩展人体红外传感器 HC-SR501。</text>
+<rect x="1378" y="566" width="694" height="744" rx="8" fill="#ffffff" stroke="#c62828" stroke-width="1.8" stroke-dasharray="8,5"/>
+<rect x="1388" y="553" width="407.5" height="24" rx="4" fill="#ffebee" stroke="#c62828" stroke-width="1.2"/>
+<text x="1396" y="570" font-size="14" fill="#b71c1c" text-anchor="start" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">五、光电隔离与继电器执行驱动模块 (强弱电隔离 + 保护)</text>
+<polygon points="1396,756 1405,745.5 1528,745.5 1528,766.5 1405,766.5" fill="#ffebee" stroke="#c62828" stroke-width="1.5"/>
+<text x="1409" y="760.2" font-size="11.2" fill="#b71c1c" text-anchor="start" font-weight="bold" font-family="Consolas, Microsoft YaHei, monospace">RELAY_CTRL(P1.4)</text>
+<text x="1462" y="780" font-size="11" fill="#c62828" text-anchor="middle" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">(低电平有效)</text>
+<rect x="1540" y="690" width="92" height="96" rx="5" fill="#fff8e1" stroke="#0d47a1" stroke-width="2.2"/>
+<text x="1586" y="680" font-size="11.8" fill="#0d47a1" text-anchor="middle" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">U5 (PC817 光耦)</text>
+<line x1="1476" y1="650" x2="1476" y2="637" stroke="#c62828" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="1467" y1="637" x2="1485" y2="637" stroke="#c62828" stroke-width="2.6" stroke-linecap="round"/>
+<text x="1476" y="631" font-size="12.5" fill="#c62828" text-anchor="middle" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">+5V</text>
+<line x1="1476" y1="650" x2="1476" y2="666" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<rect x="1469.5" y="667.0" width="13" height="40" fill="#fffde7" stroke="#b71c1c" stroke-width="2" rx="1"/>
+<text x="1465" y="685" font-size="11.8" fill="#222" text-anchor="end" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">R12</text>
+<text x="1465" y="699" font-size="11.2" fill="#444" text-anchor="end" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">330Ω</text>
+<polyline points="1476,707 1476,716 1540,716" stroke="#155724" stroke-width="2.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="1528" y1="756" x2="1540" y2="756" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<text x="1532" y="710" font-size="10.2" fill="#555" text-anchor="end" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">1</text>
+<text x="1532" y="750" font-size="10.2" fill="#555" text-anchor="end" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">2</text>
+<line x1="1540" y1="716" x2="1562" y2="716" stroke="#b71c1c" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1562" y1="716" x2="1562" y2="756" stroke="#b71c1c" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1540" y1="756" x2="1562" y2="756" stroke="#b71c1c" stroke-width="1.8" stroke-linecap="round"/>
+<polygon points="1554,728 1570,728 1562,744" fill="#ff8a65" stroke="#b71c1c" stroke-width="1.5"/>
+<line x1="1554" y1="744" x2="1570" y2="744" stroke="#b71c1c" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1576" y1="730" x2="1592" y2="730" stroke="#f57c00" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="1576" y1="742" x2="1592" y2="742" stroke="#f57c00" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="1602" y1="720" x2="1602" y2="752" stroke="#1565c0" stroke-width="2.4" stroke-linecap="round"/>
+<polyline points="1632,716 1614,716 1602,728" stroke="#1565c0" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1632,756 1614,756 1602,744" stroke="#1565c0" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1640" y="710" font-size="10.2" fill="#555" text-anchor="start" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">4</text>
+<text x="1640" y="750" font-size="10.2" fill="#555" text-anchor="start" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">3</text>
+<line x1="1632" y1="716" x2="1662" y2="716" stroke="#c62828" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="1662" y1="716" x2="1662" y2="703" stroke="#c62828" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="1653" y1="703" x2="1671" y2="703" stroke="#c62828" stroke-width="2.6" stroke-linecap="round"/>
+<text x="1662" y="697" font-size="12.5" fill="#c62828" text-anchor="middle" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">+5V</text>
+<polyline points="1632,756 1654,756 1654,880 1668,880" stroke="#155724" stroke-width="2.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1669.0" y="873.5" width="42" height="13" fill="#fffde7" stroke="#b71c1c" stroke-width="2" rx="1"/>
+<text x="1690" y="868" font-size="11.8" fill="#222" text-anchor="middle" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">R13 1kΩ</text>
+<line x1="1711" y1="880" x2="1732" y2="880" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="1720" cy="880" r="4" fill="#155724"/>
+<line x1="1720" y1="880" x2="1720" y2="908" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<rect x="1713.5" y="909.0" width="13" height="40" fill="#fffde7" stroke="#b71c1c" stroke-width="2" rx="1"/>
+<text x="1709" y="927" font-size="11.8" fill="#222" text-anchor="end" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">R14</text>
+<text x="1709" y="941" font-size="11.2" fill="#444" text-anchor="end" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">10kΩ</text>
+<line x1="1720" y1="949" x2="1720" y2="980" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="1720" y1="980" x2="1720" y2="990" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="1709" y1="990" x2="1731" y2="990" stroke="#155724" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="1713" y1="995" x2="1727" y2="995" stroke="#155724" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="1716.5" y1="1000" x2="1723.5" y2="1000" stroke="#155724" stroke-width="1.8" stroke-linecap="round"/>
+<circle cx="1754" cy="880" r="23" fill="#fffde7" stroke="#0d47a1" stroke-width="2.2"/>
+<line x1="1732" y1="880" x2="1746" y2="880" stroke="#0d47a1" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="1746" y1="864" x2="1746" y2="896" stroke="#0d47a1" stroke-width="3.0" stroke-linecap="round"/>
+<line x1="1746" y1="872" x2="1766" y2="856" stroke="#0d47a1" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="1746" y1="888" x2="1766" y2="904" stroke="#0d47a1" stroke-width="2.2" stroke-linecap="round"/>
+<polygon points="1766,904 1756,903 1761,895" fill="#0d47a1"/>
+<text x="1784" y="886" font-size="11.5" fill="#0d47a1" text-anchor="start" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">Q1 (2N2222)</text>
+<text x="1784" y="902" font-size="11" fill="#555" text-anchor="start" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">或 S8050</text>
+<line x1="1766" y1="904" x2="1766" y2="980" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="1766" y1="980" x2="1766" y2="990" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="1755" y1="990" x2="1777" y2="990" stroke="#155724" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="1759" y1="995" x2="1773" y2="995" stroke="#155724" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="1762.5" y1="1000" x2="1769.5" y2="1000" stroke="#155724" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1766" y1="650" x2="1766" y2="637" stroke="#c62828" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="1757" y1="637" x2="1775" y2="637" stroke="#c62828" stroke-width="2.6" stroke-linecap="round"/>
+<text x="1766" y="631" font-size="12.5" fill="#c62828" text-anchor="middle" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">+5V</text>
+<line x1="1766" y1="650" x2="1766" y2="684" stroke="#c62828" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="1766" y1="684" x2="1878" y2="684" stroke="#c62828" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="1766" cy="684" r="4" fill="#c62828"/>
+<circle cx="1822" cy="684" r="4" fill="#c62828"/>
+<line x1="1766" y1="684" x2="1766" y2="738" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<polygon points="1758.5,753.5 1773.5,753.5 1766,738.5" fill="#ffe0b2" stroke="#b71c1c" stroke-width="1.8"/>
+<line x1="1758.5" y1="738.5" x2="1773.5" y2="738.5" stroke="#b71c1c" stroke-width="2.2" stroke-linecap="round"/>
+<text x="1754" y="745" font-size="11.5" fill="#222" text-anchor="end" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">D3</text>
+<text x="1754" y="759" font-size="10.8" fill="#444" text-anchor="end" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">1N4007</text>
+<line x1="1766" y1="754" x2="1766" y2="856" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="1766" cy="810" r="4" fill="#155724"/>
+<line x1="1822" y1="684" x2="1822" y2="698" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<rect x="1815.5" y="699.0" width="13" height="34" fill="#fffde7" stroke="#b71c1c" stroke-width="2" rx="1"/>
+<text x="1811" y="714" font-size="11.8" fill="#222" text-anchor="end" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">R15</text>
+<text x="1811" y="728" font-size="11.2" fill="#444" text-anchor="end" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">1kΩ</text>
+<line x1="1822" y1="733" x2="1822" y2="756" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<polygon points="1814.5,756.5 1829.5,756.5 1822,771.5" fill="#e53935" stroke="#b71c1c" stroke-width="1.8"/>
+<line x1="1814.5" y1="771.5" x2="1829.5" y2="771.5" stroke="#b71c1c" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="1831" y1="760" x2="1838" y2="754" stroke="#e65100" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="1833" y1="766" x2="1840" y2="760" stroke="#e65100" stroke-width="1.5" stroke-linecap="round"/>
+<text x="1810" y="763" font-size="11.5" fill="#222" text-anchor="end" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">D4</text>
+<text x="1810" y="777" font-size="10.8" fill="#444" text-anchor="end" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">开灯</text>
+<line x1="1822" y1="772" x2="1822" y2="810" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="1766" y1="810" x2="1878" y2="810" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="1822" cy="810" r="4" fill="#155724"/>
+<line x1="1878" y1="684" x2="1878" y2="714" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<rect x="1864" y="714" width="28" height="66" fill="#fff3e0" stroke="#e65100" stroke-width="2.2"/>
+<line x1="1864" y1="770" x2="1892" y2="724" stroke="#e65100" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1878" y1="780" x2="1878" y2="810" stroke="#155724" stroke-width="2.2" stroke-linecap="round"/>
+<text x="1878" y="832" font-size="11.2" fill="#e65100" text-anchor="middle" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">RL1 线圈</text>
+<text x="1878" y="847" font-size="10.8" fill="#bf360c" text-anchor="middle" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">5V RELAY</text>
+<line x1="1916" y1="610" x2="1916" y2="1080" stroke="#d32f2f" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="8,6"/>
+<rect x="1894" y="1028" width="44" height="44" rx="4" fill="#ffebee" stroke="#d32f2f" stroke-width="1.4"/>
+<text x="1916" y="1046" font-size="10.8" fill="#b71c1c" text-anchor="middle" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">强弱电</text>
+<text x="1916" y="1063" font-size="10.8" fill="#b71c1c" text-anchor="middle" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">隔离带</text>
+<line x1="1892" y1="746" x2="1948" y2="746" stroke="#666" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="4,3"/>
+<rect x="1858" y="698" width="126" height="100" rx="5" fill="none" stroke="#ff9800" stroke-width="1.4" stroke-dasharray="5,3"/>
+<circle cx="1956" cy="720" r="3.5" fill="#fff" stroke="#bf360c" stroke-width="2"/>
+<circle cx="1956" cy="774" r="3.5" fill="#fff" stroke="#bf360c" stroke-width="2"/>
+<line x1="1956" y1="771" x2="1944" y2="725" stroke="#bf360c" stroke-width="2.4" stroke-linecap="round"/>
+<text x="1968" y="724" font-size="10.2" fill="#bf360c" text-anchor="start" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">NO</text>
+<text x="1968" y="778" font-size="10.2" fill="#bf360c" text-anchor="start" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">COM</text>
+<line x1="1956" y1="716" x2="1956" y2="650" stroke="#bf360c" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="1956" y1="650" x2="2034" y2="650" stroke="#bf360c" stroke-width="2.4" stroke-linecap="round"/>
+<rect x="1976" y="643" width="32" height="14" fill="#fff" stroke="#bf360c" stroke-width="2"/>
+<line x1="1976" y1="650" x2="2008" y2="650" stroke="#bf360c" stroke-width="1.5" stroke-linecap="round"/>
+<text x="1992" y="636" font-size="11" fill="#bf360c" text-anchor="middle" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">F2 1A</text>
+<line x1="2034" y1="650" x2="2034" y2="800" stroke="#bf360c" stroke-width="2.4" stroke-linecap="round"/>
+<circle cx="2034" cy="822" r="22" fill="#fff3e0" stroke="#e65100" stroke-width="2.2"/>
+<path d="M 2022 822 Q 2028 810 2034 822 T 2046 822" fill="none" stroke="#e65100" stroke-width="2.2"/>
+<text x="2004" y="816" font-size="10.5" fill="#bf360c" text-anchor="end" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">AC</text>
+<text x="2004" y="830" font-size="10.5" fill="#bf360c" text-anchor="end" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">220V</text>
+<line x1="2034" y1="844" x2="2034" y2="964" stroke="#bf360c" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="2034" y1="964" x2="1956" y2="964" stroke="#bf360c" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="1956" y1="778" x2="1956" y2="864" stroke="#bf360c" stroke-width="2.4" stroke-linecap="round"/>
+<circle cx="1956" cy="888" r="23" fill="#fff59d" stroke="#f57f17" stroke-width="2.4"/>
+<line x1="1940" y1="872" x2="1972" y2="904" stroke="#f57f17" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="1972" y1="872" x2="1940" y2="904" stroke="#f57f17" stroke-width="2.2" stroke-linecap="round"/>
+<text x="1990" y="938" font-size="11.2" fill="#e65100" text-anchor="middle" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">L1 (LAMP)</text>
+<line x1="1956" y1="911" x2="1956" y2="964" stroke="#bf360c" stroke-width="2.4" stroke-linecap="round"/>
+<rect x="1394" y="1096" width="662" height="198" rx="6" fill="#ffebee" stroke="#ef5350" stroke-width="1.4"/>
+<text x="1408" y="1120" font-size="12.5" fill="#b71c1c" text-anchor="start" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">强弱电隔离与 Proteus 关键排坑说明（汇报必讲亮点！）：</text>
+<text x="1408" y="1144" font-size="11.6" fill="#222" text-anchor="start" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">1. 双重电气隔离：PC817 光耦 + 继电器常开触点隔离 5V 控制端与 220V 照明负载，保障人身与单片机安全。</text>
+<text x="1408" y="1166" font-size="11.6" fill="#222" text-anchor="start" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">2. 多重保护元件：D3 (1N4007) 续流二极管吸收继电器断电反向电动势；F2 (1A) 保险丝防负载短路过流。</text>
+<text x="1408" y="1188" font-size="11.6" fill="#222" text-anchor="start" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">3. 防上电误触发：P1.4 低电平才导通光耦，配合 R14 下拉电阻，避免单片机上电复位瞬间闪烁开灯。</text>
+<text x="1408" y="1212" font-size="12" fill="#c62828" text-anchor="start" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">⚠ Proteus 必改参数：双击 RELAY 元件，将 Coil Voltage 由默认 12V 改为 5V！否则继电器无法吸合。</text>
+<text x="1408" y="1235" font-size="11.5" fill="#333" text-anchor="start" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">⚠ Proteus 照明灯演示：放置 LAMP 元件，若强电侧用 220V 交流源则灯电压设为 220V；若想最快验证</text>
+<text x="1408" y="1255" font-size="11.5" fill="#333" text-anchor="start" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">   延时开关效果，也可临时将强电侧改为 12V 直流电源 + 12V LAMP，亮灭视觉反馈最直观！</text>
+<text x="1408" y="1278" font-size="11.5" fill="#0d47a1" text-anchor="start" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">✓ 元件参数与网标说明：同名网络标签 (如 ADC_CS、SOUND_TRIG、RELAY_CTRL) 在 Proteus 中直接用 LBL 相连。</text>
+<rect x="28" y="1324" width="2044" height="74" rx="6" fill="#263238"/>
+<text x="46" y="1350" font-size="13.5" fill="#80cbc4" text-anchor="start" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">Proteus 8 元器件库精确搜索名速查：</text>
+<text x="305" y="1350" font-size="12.8" fill="#ffffff" text-anchor="start" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">AT89C52 (主控)  |  ADC0832 (模数转换)  |  LM358 (运放/比较器)  |  TORCH_LDR (光敏电阻)  |  POT-HG (可调电位器)  |  PC817 (光耦)</text>
+<text x="46" y="1378" font-size="13.5" fill="#ffcc80" text-anchor="start" font-weight="bold" font-family="Microsoft YaHei, Segoe UI, sans-serif">其他常用器件与电源终端：</text>
+<text x="305" y="1378" font-size="12.8" fill="#eceff1" text-anchor="start" font-weight="normal" font-family="Microsoft YaHei, Segoe UI, sans-serif">2N2222 (NPN三极管)  |  RELAY (线圈改5V)  |  1N4007 / 1N4148 (二极管)  |  LM016L (LCD1602)  |  RESPACK-8 (排阻)  |  LAMP (照明灯)  |  BUTTON (按键)</text>
+</svg>

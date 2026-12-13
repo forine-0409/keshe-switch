@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《传感与检测技术》课设资料站 · 智能声光控开关</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --primary: #1a237e;
+      --primary-light: #e8eaf6;
+      --accent: #0277bd;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .hero {
+      background: linear-gradient(135deg, #1a237e 0%, #283593 60%, #0277bd 100%);
+      color: #fff;
+      padding: 36px 20px 30px;
+    }
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 26px;
+      letter-spacing: 0.5px;
+    }
+    .hero .sub {
+      margin: 0 0 18px;
+      color: #dbeafe;
+      font-size: 14.5px;
+    }
+    .hero-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .pill {
+      display: inline-block;
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.28);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+    }
+    .btn-zip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffb300;
+      color: #1a237e;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 14.5px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .btn-zip:hover { background: #ffc107; transform: translateY(-1px); }
+    main { padding: 24px 0 48px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 22px;
+      box-shadow: 0 2px 8px rgba(15,23,42,0.04);
+    }
+    .card-title {
+      margin: 0 0 16px;
+      font-size: 18px;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-left: 4px solid var(--primary);
+      padding-left: 10px;
+    }
+    .log-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .log-list li {
+      display: flex;
+      gap: 12px;
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 14.5px;
+    }
+    .log-list li:last-child { border-bottom: none; }
+    .log-date {
+      flex-shrink: 0;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      height: fit-content;
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+    .img-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #fafafa;
+      display: flex;
+      flex-direction: column;
+    }
+    .img-wrap {
+      background: #fff;
+      padding: 10px;
+      cursor: zoom-in;
+      border-bottom: 1px solid var(--border);
+    }
+    .img-wrap img {
+      width: 100%;
+      height: 220px;
+      object-fit: contain;
+      display: block;
+    }
+    .img-foot {
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .img-foot strong { font-size: 14.5px; }
+    .cat-group { margin-bottom: 16px; }
+    .cat-group:last-child { margin-bottom: 0; }
+    .cat-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 12px 0 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .file-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      background: #fcfdff;
+      flex-wrap: wrap;
+    }
+    .file-main {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1;
+    }
+    .badge {
+      flex-shrink: 0;
+      min-width: 44px;
+      text-align: center;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 5px 8px;
+      border-radius: 8px;
+    }
+    .file-info { min-width: 0; }
+    .file-name {
+      font-weight: 600;
+      font-size: 14.5px;
+      word-break: break-all;
+    }
+    .file-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .file-actions {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .btn-dl, .btn-ghost {
+      display: inline-block;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-dl {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-dl:hover { background: #283593; }
+    .btn-ghost {
+      background: #eef2ff;
+      color: var(--primary);
+    }
+    .btn-ghost:hover { background: #dfe5ff; }
+
+    /* Markdown Reader */
+    .doc-body h2 { font-size: 20px; color: var(--primary); margin-top: 22px; }
+    .doc-body h3 { font-size: 17px; color: #0d47a1; border-bottom: 1px solid var(--border); padding-bottom: 6px; margin-top: 24px; }
+    .doc-body h4 { font-size: 15.5px; color: #1f2937; margin-top: 18px; }
+    .doc-body blockquote {
+      margin: 12px 0;
+      padding: 12px 16px;
+      background: #f0f7ff;
+      border-left: 4px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      color: #1e3a5f;
+    }
+    .doc-body code {
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: Consolas, monospace;
+      font-size: 13px;
+      color: #b71c1c;
+    }
+    .doc-body .math {
+      font-family: "Cambria Math", Georgia, serif;
+      background: #fffbeb;
+      padding: 1px 6px;
+      border-radius: 4px;
+      color: #92400e;
+    }
+    .doc-body .math-block {
+      text-align: center;
+      margin: 10px 0;
+      padding: 10px;
+      background: #fffbeb;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+    .table-wrap { overflow-x: auto; margin: 12px 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      min-width: 560px;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 9px 11px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #f8fafc; color: var(--primary); font-weight: 700; }
+    tr:nth-child(even) td { background: #fcfdff; }
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.88);
+      z-index: 9999;
+      flex-direction: column;
+      padding: 16px;
+    }
+    .lightbox.open { display: flex; }
+    .lb-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #fff;
+      margin-bottom: 10px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .lb-stage {
+      flex: 1;
+      overflow: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255,255,255,0.06);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .lb-stage img {
+      max-width: 100%;
+      max-height: 100%;
+      background: #fff;
+      border-radius: 6px;
+      transition: transform 0.15s ease;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12.5px;
+      padding: 12px 0 32px;
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <h1>《传感与检测技术》课程设计 · 声光控开关资料站</h1>
+      <p class="sub">基于 STC89C52 的智能声光控延时开关 —— 图纸高清预览、方案与组会汇报稿在线看、全部资料直接下载</p>
+      <div class="hero-bar">
+        <span class="pill">最近同步时间：2026-12-13 22:58 · 共 7 个文件</span>
+        <a class="btn-zip" href="./files/%E5%A3%B0%E5%85%89%E6%8E%A7%E5%BC%80%E5%85%B3_%E5%85%A8%E9%83%A8%E8%AF%BE%E8%AE%BE%E8%B5%84%E6%96%99%E6%89%93%E5%8C%85.zip" download="声光控开关_全部课设资料打包.zip">
+          ⬇ 一键打包下载全部资料 (1.77 MB)
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2 class="card-title">最新同步进展</h2>
+      <ul class="log-list">
+        <li><span class="log-date">2026-12-13</span><span>完成《声光控开关的设计》STC89C52 总体方案设计、系统框图、Proteus 8 硬件参考原理图（含器件库名与避坑指南）及组会汇报话术。</span></li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">核心图纸在线预览（点击图片可全屏放大）</h2>
+      <div class="gallery">
+        <div class="img-card">
+          <div class="img-wrap" onclick="openLightbox('./files/%E5%A3%B0%E5%85%89%E6%8E%A7%E5%BC%80%E5%85%B3_%E7%A1%AC%E4%BB%B6%E5%8E%9F%E7%90%86%E5%9B%BE_Proteus%E5%8F%82%E8%80%83.png', '硬件原理图（Proteus参考）')">
+            <img src="./files/%E5%A3%B0%E5%85%89%E6%8E%A7%E5%BC%80%E5%85%B3_%E7%A1%AC%E4%BB%B6%E5%8E%9F%E7%90%86%E5%9B%BE_Proteus%E5%8F%82%E8%80%83.png" alt="硬件原理图" />
+          </div>
+          <div class="img-foot">
+            <strong>硬件原理图（Proteus 8 参考）</strong>
+            <div>
+              <a class="btn-dl" href="./files/%E5%A3%B0%E5%85%89%E6%8E%A7%E5%BC%80%E5%85%B3_%E7%A1%AC%E4%BB%B6%E5%8E%9F%E7%90%86%E5%9B%BE_Proteus%E5%8F%82%E8%80%83.png" download="声光控开关_硬件原理图_Proteus参考.png">下载 PNG</a>
+            </div>
+          </div>
+        </div>
+        <div class="img-card">
+          <div class="img-wrap" onclick="openLightbox('./files/%E5%A3%B0%E5%85%89%E6%8E%A7%E5%BC%80%E5%85%B3_%E7%B3%BB%E7%BB%9F%E6%A1%86%E5%9B%BE.png', '系统总体框图')">
+            <img src="./files/%E5%A3%B0%E5%85%89%E6%8E%A7%E5%BC%80%E5%85%B3_%E7%B3%BB%E7%BB%9F%E6%A1%86%E5%9B%BE.png" alt="系统总体框图" />
+          </div>
+          <div class="img-foot">
+            <strong>系统总体框图</strong>
+            <div>
+              <a class="btn-dl" href="./files/%E5%A3%B0%E5%85%89%E6%8E%A7%E5%BC%80%E5%85%B3_%E7%B3%BB%E7%BB%9F%E6%A1%86%E5%9B%BE.png" download="声光控开关_系统框图.png">下载 PNG</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">全部文件直接下载</h2>
+      
+        <div class="cat-group">
+          <div class="cat-title">图纸与原理图</div>
+          
+            <div class="file-row">
+              <div class="file-main">
+                <span class="badge">图</span>
+                <div class="file-info">
+                  <div class="file-name">声光控开关_硬件原理图_Proteus参考.png</div>
+                  <div class="file-desc">硬件原理图（高清 PNG，可直接照搭 Proteus / 插报告） · 739.5 KB · 更新于 2026-12-13 22:50</div>
+                </div>
+              </div>
+              <div class="file-actions">
+                <button class="btn-ghost" onclick="openLightbox('./files/%E5%A3%B0%E5%85%89%E6%8E%A7%E5%BC%80%E5%85%B3_%E7%A1%AC%E4%BB%B6%E5%8E%9F%E7%90%86%E5%9B%BE_Proteus%E5%8F%82%E8%80%83.png', '声光控开关_硬件原理图_Proteus参考.png')">在线预览</button>
+                <a class="btn-dl" href="./files/%E5%A3%B0%E5%85%89%E6%8E%A7%E5%BC%80%E5%85%B3_%E7%A1%AC%E4%BB%B6%E5%8E%9F%E7%90%86%E5%9B%BE_Proteus%E5%8F%82%E8%80%83.png" download="声光控开关_硬件原理图_Proteus参考.png">下载</a>
+              </div>
+            </div>
+            <div class="file-row">
+              <div class="file-main">
+                <span class="badge">SVG</span>
+                <div class="file-info">
+                  <div class="file-name">声光控开关_硬件原理图_Proteus参考.svg</div>
+                  <div class="file-desc">硬件原理图（无损矢量 SVG，无限放大不糊） · 104.5 KB · 更新于 2026-12-13 22:50</div>
+                </div>
+              </div>
+              <div class="file-actions">
+                <button class="btn-ghost" onclick="openLightbox('./files/%E5%A3%B0%E5%85%89%E6%8E%A7%E5%BC%80%E5%85%B3_%E7%A1%AC%E4%BB%B6%E5%8E%9F%E7%90%86%E5%9B%BE_Proteus%E5%8F%82%E8%80%83.svg', '声光控开关_硬件原理图_Proteus参考.svg')">在线预览</button>
+                <a class="btn-dl" href="./files/%E5%A3%B0%E5%85%89%E6%8E%A7%E5%BC%80%E5%85%B3_%E7%A1%AC%E4%BB%B6%E5%8E%9F%E7%90%86%E5%9B%BE_Proteus%E5%8F%82%E8%80%83.svg" download="声光控开关_硬件原理图_Proteus参考.svg">下载</a>
+              </div>
+            </div>
+            <div class="file-row">
+              <div class="file-main">
+                <span class="badge">图</span>
+                <div class="file-info">
+                  <div class="file-name">声光控开关_系统框图.png</div>
+                  <div class="file-desc">系统总体框图（高清 PNG，组会展示 / 报告第2章） · 225.8 KB · 更新于 2026-12-13 22:50</div>
+                </div>
+              </div>
+              <div class="file-actions">
+                <button class="btn-ghost" onclick="openLightbox('./files/%E5%A3%B0%E5%85%89%E6%8E%A7%E5%BC%80%E5%85%B3_%E7%B3%BB%E7%BB%9F%E6%A1%86%E5%9B%BE.png', '声光控开关_系统框图.png')">在线预览</button>
+                <a class="btn-dl" href="./files/%E5%A3%B0%E5%85%89%E6%8E%A7%E5%BC%80%E5%85%B3_%E7%B3%BB%E7%BB%9F%E6%A1%86%E5%9B%BE.png" download="声光控开关_系统框图.png">下载</a>
+              </div>
+            </div>
+            <div class="file-row">
+              <div class="file-main">
+                <span class="badge">SVG</span>
+                <div class="file-info">
+                  <div class="file-name">声光控开关_系统框图.svg</div>
+                  <div class="file-desc">系统总体框图（无损矢量 SVG） · 14.1 KB · 更新于 2026-12-13 22:50</div>
+                </div>
+              </div>
+              <div class="file-actions">
+                <button class="btn-ghost" onclick="openLightbox('./files/%E5%A3%B0%E5%85%89%E6%8E%A7%E5%BC%80%E5%85%B3_%E7%B3%BB%E7%BB%9F%E6%A1%86%E5%9B%BE.svg', '声光控开关_系统框图.svg')">在线预览</button>
+                <a class="btn-dl" href="./files/%E5%A3%B0%E5%85%89%E6%8E%A7%E5%BC%80%E5%85%B3_%E7%B3%BB%E7%BB%9F%E6%A1%86%E5%9B%BE.svg" download="声光控开关_系统框图.svg">下载</a>
+              </div>
+            </div>
+        </div>
+        <div class="cat-group">
+          <div class="cat-title">方案与文档</div>
+          
+            <div class="file-row">
+              <div class="file-main">
+                <span class="badge">MD</span>
+                <div class="file-info">
+                  <div class="file-name">声光控开关_课设方案与进度汇报指南.md</div>
+                  <div class="file-desc">完整方案、参数计算、Proteus 避坑与组会汇报稿 · 14.9 KB · 更新于 2026-12-13 22:50</div>
+                </div>
+              </div>
+              <div class="file-actions">
+                
+                <a class="btn-dl" href="./files/%E5%A3%B0%E5%85%89%E6%8E%A7%E5%BC%80%E5%85%B3_%E8%AF%BE%E8%AE%BE%E6%96%B9%E6%A1%88%E4%B8%8E%E8%BF%9B%E5%BA%A6%E6%B1%87%E6%8A%A5%E6%8C%87%E5%8D%97.md" download="声光控开关_课设方案与进度汇报指南.md">下载</a>
+              </div>
+            </div>
+        </div>
+        <div class="cat-group">
+          <div class="cat-title">题目与模板</div>
+          
+            <div class="file-row">
+              <div class="file-main">
+                <span class="badge">DOC</span>
+                <div class="file-info">
+                  <div class="file-name">1503190030《传感与检测技术》课程设计_2026.1_2024级_格式模板（包括：评分表 &amp; 任务书）(3).doc</div>
+                  <div class="file-desc">学院官方格式模板（含评分表 &amp; 任务书） · 297.2 KB · 更新于 2026-12-01 16:31</div>
+                </div>
+              </div>
+              <div class="file-actions">
+                
+                <a class="btn-dl" href="./files/1503190030%E3%80%8A%E4%BC%A0%E6%84%9F%E4%B8%8E%E6%A3%80%E6%B5%8B%E6%8A%80%E6%9C%AF%E3%80%8B%E8%AF%BE%E7%A8%8B%E8%AE%BE%E8%AE%A1_2026.1_2024%E7%BA%A7_%E6%A0%BC%E5%BC%8F%E6%A8%A1%E6%9D%BF%EF%BC%88%E5%8C%85%E6%8B%AC%EF%BC%9A%E8%AF%84%E5%88%86%E8%A1%A8%20%26%20%E4%BB%BB%E5%8A%A1%E4%B9%A6%EF%BC%89%283%29.doc" download="1503190030《传感与检测技术》课程设计_2026.1_2024级_格式模板（包括：评分表 &amp; 任务书）(3).doc">下载</a>
+              </div>
+            </div>
+            <div class="file-row">
+              <div class="file-main">
+                <span class="badge">图</span>
+                <div class="file-info">
+                  <div class="file-name">2ef846105f7392dcdb5bd39f73dd99af.jpg</div>
+                  <div class="file-desc">《声光控开关的设计》原始任务要求截图 · 743.0 KB · 更新于 2026-12-13 22:39</div>
+                </div>
+              </div>
+              <div class="file-actions">
+                <button class="btn-ghost" onclick="openLightbox('./files/2ef846105f7392dcdb5bd39f73dd99af.jpg', '2ef846105f7392dcdb5bd39f73dd99af.jpg')">在线预览</button>
+                <a class="btn-dl" href="./files/2ef846105f7392dcdb5bd39f73dd99af.jpg" download="2ef846105f7392dcdb5bd39f73dd99af.jpg">下载</a>
+              </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="card doc-body">
+      <h2 class="card-title">课设总体方案、Proteus 仿真避坑与组会汇报稿（手机直接看）</h2>
+      <h2>《传感与检测技术》课程设计：智能声光控延时开关</h2>
+<h3>总体方案、Proteus 仿真指南与组会汇报话术</h3>
+<blockquote>
+<p><strong>适用题目</strong>：声光控开关的设计（华东交通大学 测控技术与仪器专业 2024级《传感与检测技术》课程设计）</p>
+<p><strong>配套图纸</strong>（均位于当前 <code>课设</code> 文件夹下）：</p>
+<p>- 系统总体框图：<code>声光控开关_系统框图.png</code>（及矢量 <code>.svg</code>）</p>
+<p>- 硬件参考原理图：<code>声光控开关_硬件原理图_Proteus参考.png</code>（及矢量 <code>.svg</code>）</p>
+</blockquote>
+<hr/>
+<h3>一、整体怎么做？（紧扣任务书与评分表拿高分）</h3>
+<p>先对照<strong>课程设计评分表</strong>看清得分大头：</p>
+<ul>
+<li><strong>任务理解与参数描述（10分）</strong>：用专业术语说清“光/声双重检测 + 暗光有效声触发 + 30~60s可调延时 + 强弱电隔离”。</li>
+<li><strong>多方案对比与论证（20分）</strong>：<strong>只提一种方案最多 6 分！</strong> 必须做至少 3 种方案对比并论证为什么选当前方案。</li>
+<li><strong>传感器选型、调理电路、参数标定与误差分析（30分）</strong>：光敏电阻的亮阻/暗阻分压计算、驻极体话筒放大倍数计算、延时误差分析、实物或仿真调试验证。</li>
+<li><strong>报告规范与答辩（40分）</strong>：报告正文 &gt; 5500 字，层次清晰，图表齐全（系统框图、硬件原理图、程序流程图、源程序、4种工况测试表）。</li>
+</ul>
+<h4>1.1 方案对比论证（汇报 &amp; 写报告第2章直接用）</h4>
+<div class="table-wrap"><table><thead><tr>
+<th>对比维度</th>
+<th>方案一：纯模拟/分立元件方案（CD4011 + 555）</th>
+<th>方案二：STC89C52（51单片机）方案【推荐选用】</th>
+<th>方案三：STM32F103 方案</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>核心器件</strong></td>
+<td>光敏电阻 + 驻极体 + CD4011逻辑门 + NE555延时</td>
+<td><strong>STC89C52 + ADC0832 + LM358 + PC817 + 继电器</strong></td>
+<td>STM32F103C8T6 + 内部ADC + LM358 + 继电器</td>
+</tr>
+<tr>
+<td><strong>延时与阈值控制</strong></td>
+<td>靠 RC 充放电定延时，误差大、受温漂影响、不直观</td>
+<td><strong>定时器精确控制 30~60s，按键实时调延时和光照阈值</strong></td>
+<td>精度高、自带 ADC，但代码框架重</td>
+</tr>
+<tr>
+<td><strong>抗干扰与防误触发</strong></td>
+<td>仅靠硬件 RC 滤波，连续噪声易反复重置延时</td>
+<td><strong>硬件滤波 + 软件均值滤波/消抖 + 防频繁重置逻辑</strong></td>
+<td>抗干扰强，但对简单开关性能过剩</td>
+</tr>
+<tr>
+<td><strong>Proteus 仿真与开发</strong></td>
+<td>仅模拟仿真，难以展示“数字化设定”和加分项</td>
+<td><strong>Proteus 8 原生完美支持（AT89C52），调试最快最稳</strong></td>
+<td>Proteus 仿真 STM32 易卡顿、时钟易报错</td>
+</tr>
+<tr>
+<td><strong>成本与复杂度</strong></td>
+<td>成本极低，但扩展性差</td>
+<td><strong>成本低、软硬件模块化清晰、极易扩展加分项</strong></td>
+<td>成本和开发门槛偏高</td>
+</tr>
+</tbody></table></div>
+<p><strong>结论</strong>：选用 <strong>方案二（STC89C52 单片机方案）</strong>，既完全覆盖任务书的“硬件模拟调理 + 软件数字滤波/逻辑判断/延时”，又能低成本实现<strong>按键设延时（30~60s）、LCD1602 实时显示、预留 AT24C02 掉电保存/人体红外扩展</strong>等加分项，而且 Proteus 仿真零坑、最好演示。</p>
+<hr/>
+<h4>1.2 六大核心模块设计与关键计算（报告第3章直接用）</h4>
+<ol>
+<li><strong>降压整流稳压电源模块（220V AC → +5V DC）</strong></li>
+</ol>
+<ul>
+<li>拓扑：<code>AC 220V</code> → <code>F1(0.5A)</code> 保险丝 → <code>TR1(220V:9V)</code> 降压变压器 → <code>BR1</code> 桥式整流 → <code>C1(470μF)//C2(0.1μF)</code> 滤波 → <code>LM7805</code> 稳压 → <code>C3(100μF)//C4(0.1μF)</code> 输出 <code>+5V</code>。</li>
+<li>整流滤波后输入电压：<span class="math">U_in ≈ 1.2 × 9V = 10.8V</span>，满足 LM7805 压差要求（<span class="math">7.5V ~ 25V</span>）。</li>
+</ul>
+<ol>
+<li><strong>光照检测与 A/D 转换模块（GL5528 + ADC0832）</strong></li>
+</ol>
+<ul>
+<li>分压设计：<strong>光敏电阻 <code>LDR1</code> 接上臂（+5V 侧），可调电阻 <code>RV1=10kΩ</code> 接下臂（GND 侧）</strong>。这样光照越强，输出电压 <code>V_LIGHT</code> 越高，与任务书“光照值低于阈值时触发”的逻辑完全正向对应。</li>
+<li><strong>定量参数计算</strong>（假设 <code>RV1</code> 调至 <code>10kΩ</code>）：</li>
+<li><strong>白天强光</strong>（GL5528 亮阻 <span class="math">R_L ≈ 2kΩ</span>）：</li>
+</ul>
+<div class="math-block"><span class="math">V_light,day = 5 × (10) / (2 + 10) = 4.17V ⇒ ADC_8bit = (4.17) / (5) × 255 ≈ 213</span></div>
+<ul>
+<li><strong>夜晚弱光</strong>（GL5528 暗阻 <span class="math">R_D ≈ 50kΩ</span>）：</li>
+</ul>
+<div class="math-block"><span class="math">V_light,night = 5 × (10) / (50 + 10) = 0.83V ⇒ ADC_8bit = (0.83) / (5) × 255 ≈ 42</span></div>
+<ul>
+<li><strong>傍晚临界阈值</strong>：设定默认阈值为 <span class="math">TH = 120</span>（对应 <span class="math">V_th ≈ 2.35V</span>，光敏阻值约 <span class="math">11.3kΩ</span>），并可通过按键实时微调，也可通过 <code>RV1</code> 硬件粗调。</li>
+</ul>
+<ol>
+<li><strong>声音检测、放大与整形模块（驻极体话筒 + LM358）</strong></li>
+</ol>
+<ul>
+<li>偏置与隔直：<code>R3=4.7kΩ</code> 给驻极体话筒提供工作偏置，<code>C6=10μF</code> 隔直耦合微弱音频信号（拍手/脚步声约 5~20mV）。</li>
+<li>一级放大（<code>U3A</code>）：<code>R4=R5=10kΩ</code> 分压提供 <code>2.5V</code> 虚地偏置；反相放大器电压增益：</li>
+</ul>
+<div class="math-block"><span class="math">A_v = -(R_8) / (R_7) = -\frac100kΩ1kΩ = -100    (40dB)</span></div>
+<p>将 10mV 脚步/拍手声放大至约 1Vpp。</p>
+<ul>
+<li>检波与整形（<code>D2 + R9//C9 + U3B</code>）：<code>1N4148</code> 半波检波配合时间常数 <span class="math">τ = R_9 C_9 = 47kΩ × 0.47μF ≈ 22ms</span> 提取声音包络；<code>U3B</code> 构成电压比较器，由电位器 <code>RV2(10kΩ)</code> 设定门槛电压，只有幅度超过门槛的有效声音才输出高电平脉冲 <code>SOUND_TRIG</code> 送入单片机 <code>P3.2(INT0)</code>，有效屏蔽环境底噪。</li>
+</ul>
+<ol>
+<li><strong>单片机主控与软件逻辑（STC89C52）</strong></li>
+</ol>
+<ul>
+<li>最小系统：<code>11.0592MHz</code> 晶振 + <code>30pF×2</code> 电容 + 上电/手动复位电路 + <code>P0</code> 口 <code>10kΩ</code> 上拉排阻 <code>RP1</code>。</li>
+<li><strong>软件防误触发与模块化架构</strong>：</li>
+</ul>
+<ol>
+<li><strong>初始化模块</strong>：配置 Timer0（50ms 中断，20 次 = 1 秒精确计时）、初始化 LCD1602、默认参数（<code>Delay_Set = 30s</code>，<code>Light_TH = 120</code>）。</li>
+<li><strong>AD 采集与软件滤波模块</strong>：连续读取 5 次 ADC0832 光照值，去掉最大/最小值后取平均（中位值平均滤波），防止灯光闪动或瞬时阴影干扰。</li>
+<li><strong>声音消抖模块</strong>：检测到 <code>P3.2</code> 高电平后延时 10ms 复检确认，过滤瞬间电磁尖峰。</li>
+<li><strong>双条件逻辑与防频繁重置延时策略</strong>：</li>
+</ol>
+<ul>
+<li>当且仅当 <code>Light_Val &lt; Light_TH</code>（暗光）<strong>且</strong> 检测到有效声音时，拉低 <code>P1.4</code> 开灯并启动倒计时 <code>Timer_Left = Delay_Set</code>。</li>
+<li><strong>防止连续噪声反复重置延时（任务书点名亮点）</strong>：开灯期间设置<strong>锁定期</strong>（例如倒计时还剩 &gt; 10s 时屏蔽新的声音触发，只在最后 10s 内才允许再次续时；或直接采用“单次不重触发”模式，直至熄灭后才响应下一次触发）。</li>
+</ul>
+<ol>
+<li><strong>按键与显示模块</strong>：<code>K1</code> 切换正常显示 / 调延时（30~60s）/ 调光照阈值，<code>K2(+)</code>/<code>K3(-)</code> 增减参数，LCD1602 实时刷新。</li>
+</ol>
+<ol>
+<li><strong>光电隔离与继电器执行驱动模块（强弱电隔离 + 保护）</strong></li>
+</ol>
+<ul>
+<li><code>P1.4</code> 采用<strong>低电平有效</strong>驱动 <code>PC817</code> 光耦 → 驱动 <code>2N2222/S8050</code> NPN 三极管 → 吸合 <code>5V</code> 继电器 <code>RL1</code> → 接通 <code>220V</code> 照明负载 <code>L1</code>。</li>
+<li><strong>安全保护</strong>：PC817 + 继电器实现双重强弱电隔离；<code>1N4007</code> 续流二极管保护三极管免受反电动势击穿；<code>F2(1A)</code> 保险丝防过流；<code>R14(10kΩ)</code> 下拉电阻防止上电误吸合。</li>
+</ul>
+<hr/>
+<h3>二、Proteus 8 仿真搭建步骤与避坑清单</h3>
+<h4>2.1 Proteus 元器件库精确搜索名对照表</h4>
+<div class="table-wrap"><table><thead><tr>
+<th>模块</th>
+<th>原理图标号</th>
+<th>Proteus 8 精确关键词</th>
+<th>关键属性设置（必看！）</th>
+</tr></thead><tbody>
+<tr>
+<td>单片机</td>
+<td><code>U4</code></td>
+<td><code>AT89C52</code></td>
+<td>双击设置 Clock Frequency = <code>11.0592MHz</code>，加载 Keil 编译的 <code>.hex</code></td>
+</tr>
+<tr>
+<td>A/D 转换</td>
+<td><code>U2</code></td>
+<td><code>ADC0832</code></td>
+<td>默认即可</td>
+</tr>
+<tr>
+<td>双运放</td>
+<td><code>U3A/U3B</code></td>
+<td><code>LM358</code></td>
+<td>记得接好隐藏/显式供电引脚 <code>+5V</code> / <code>GND</code></td>
+</tr>
+<tr>
+<td>光敏电阻</td>
+<td><code>LDR1</code></td>
+<td><code>TORCH_LDR</code></td>
+<td>带手电筒图标，仿真运行时直接点 <code>+ / -</code> 模拟白天和黑夜！</td>
+</tr>
+<tr>
+<td>电位器</td>
+<td><code>RV1/RV2/RV3</code></td>
+<td><code>POT-HG</code></td>
+<td>阻值设为 <code>10k</code>，运行时可直接点箭头拖动调阈值</td>
+</tr>
+<tr>
+<td>光耦</td>
+<td><code>U5</code></td>
+<td><code>PC817</code></td>
+<td>默认即可</td>
+</tr>
+<tr>
+<td>三极管</td>
+<td><code>Q1</code></td>
+<td><code>2N2222</code></td>
+<td>稳定好搜，等价于实物 S8050</td>
+</tr>
+<tr>
+<td>继电器</td>
+<td><code>RL1</code></td>
+<td><code>RELAY</code></td>
+<td><strong>⚠ 必改：双击将 <code>Component Value (Coil Voltage)</code> 从 12V 改为 <code>5V</code>！</strong></td>
+</tr>
+<tr>
+<td>二极管</td>
+<td><code>D2 / D3</code></td>
+<td><code>1N4148</code> / <code>1N4007</code></td>
+<td>注意 <code>D3</code> 阴极朝上（接 +5V），反向并联在线圈两端</td>
+</tr>
+<tr>
+<td>液晶屏</td>
+<td><code>LCD1</code></td>
+<td><code>LM016L</code></td>
+<td>即标准 LCD1602</td>
+</tr>
+<tr>
+<td>排阻</td>
+<td><code>RP1</code></td>
+<td><code>RESPACK-8</code></td>
+<td>阻值设为 <code>10k</code>，公共端接 <code>POWER(+5V)</code></td>
+</tr>
+<tr>
+<td>照明灯</td>
+<td><code>L1</code></td>
+<td><code>LAMP</code></td>
+<td>演示用直流 12V 回路时设为 <code>12V</code>；用 220V 交流源时设为 <code>220V</code></td>
+</tr>
+<tr>
+<td>声音激励</td>
+<td>模拟 <code>MK1</code></td>
+<td><code>VSINE</code> 或 <code>BUTTON</code></td>
+<td>静态仿真无法真拍手，接 <code>1kHz/10mV</code> 正弦波+开关，或直接接测试按钮模拟触发</td>
+</tr>
+</tbody></table></div>
+<h4>2.2 四种必测工况验收表（写进报告第5章 + 仿真录屏/截图用）</h4>
+<div class="table-wrap"><table><thead><tr>
+<th>测试编号</th>
+<th>测试工况</th>
+<th>Proteus 操作方法</th>
+<th>预期现象（LCD显示 &amp; 灯泡状态）</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>T1</strong></td>
+<td><strong>白天发声</strong></td>
+<td><code>TORCH_LDR</code> 手电筒拉近（强光，L &gt; TH），按下模拟拍手开关</td>
+<td>灯泡保持<strong>熄灭</strong>，LCD 显示 <code>L &gt; TH</code>，拒绝触发</td>
+</tr>
+<tr>
+<td><strong>T2</strong></td>
+<td><strong>夜晚无声</strong></td>
+<td><code>TORCH_LDR</code> 手电筒拉远（暗光，L &lt; TH），不给声音输入</td>
+<td>灯泡保持<strong>熄灭</strong>，<code>S:0</code>，处于待机监听状态</td>
+</tr>
+<tr>
+<td><strong>T3</strong></td>
+<td><strong>夜晚拍手触发</strong></td>
+<td><code>TORCH_LDR</code> 保持暗光（L &lt; TH），点击模拟拍手脉冲</td>
+<td>继电器吸合，<strong>灯泡点亮</strong>，LCD 显示 <code>LAMP:ON</code> 并开始倒计时</td>
+</tr>
+<tr>
+<td><strong>T4</strong></td>
+<td><strong>延时自动关灯</strong></td>
+<td>保持等待（可设 30s，或在演示时按 K3 调短测试），观察防重触发</td>
+<td>倒计时归零后继电器断开、<strong>灯泡自动熄灭</strong>；期间反复给轻微干扰不异常卡死</td>
+</tr>
+</tbody></table></div>
+<hr/>
+<h3>三、明天组会（教6-210/211）向周建民老师汇报怎么说？</h3>
+<p>明天老师要求：<strong>“各组汇报思路及进展”</strong>。下面这份发言稿大约 <strong>1.5 ~ 2 分钟</strong>，专业、有条理、不虚浮，配合打开手机/电脑里的<strong>系统框图</strong>和<strong>硬件原理图</strong>直接讲就行！</p>
+<h4>3.1 推荐口头汇报话术（直接照着讲）</h4>
+<blockquote>
+<p>“老师好，我们组选的题目是<strong>《智能声光控延时开关的设计》</strong>，下面我汇报一下我们的设计思路和目前进展：</p>
+<p></p>
+<p><strong>第一，总体方案选择。</strong> 我们调研对比了纯模拟分立电路（CD4011+555）、51单片机和 STM32 三种方案。纯模拟方案虽然便宜，但 RC 延时精度差、不易调参、且抗连续噪声误触发能力弱；STM32 对本项目性能过剩。因此我们最终选定<strong>基于 STC89C52 单片机的数模混合方案</strong>，兼顾硬件信号调理训练和软件灵活控制。</p>
+<p></p>
+<p><strong>第二，硬件电路设计（目前已完成系统框图和原理图绘制）。</strong>（<em>此时把系统框图和硬件原理图展示给老师看</em>）整个硬件分为六大模块：</p>
+<p>1. <strong>光照检测模块</strong>：采用 GL5528 光敏电阻与 10kΩ 电位器分压，把光敏电阻接在上臂，使输出电压与光照强度正相关，再送入 <strong>ADC0832</strong> 做 8 位数字化采集，方便单片机做滤波和阈值判断；</p>
+<p>2. <strong>声音检测模块</strong>：采用驻极体话筒拾音，经过 <strong>LM358</strong> 第一级约 100 倍交流放大，再用 1N4148 二极管和 RC 网络做包络检波，最后经 LM358 第二级电压比较器整形输出数字脉冲给单片机 P3.2 口，通过电位器调节比较门槛，滤除环境底噪；</p>
+<p>3. <strong>主控与人机交互</strong>：STC89C52 负责采集、软件滤波、逻辑判断和定时器精确延时；同时我们加入了 <strong>LCD1602 和 3 个按键</strong>，可以实时看当前光照值、阈值和倒计时，还能按键设定 <strong>30~60 秒</strong>延时（顺带完成加分项）；</p>
+<p>4. <strong>隔离驱动与电源</strong>：考虑到强弱电安全，输出端采用 <strong>PC817 光耦 + 三极管 + 5V 继电器</strong>做双重电气隔离，并加了 <strong>1N4007 续流二极管和保险丝</strong>保护，且采用低电平有效驱动，防止单片机上电瞬间误开灯；电源部分设计了 220V 转 9V 降压、桥式整流和 LM7805 稳压电路。</p>
+<p></p>
+<p><strong>第三，接下来的工作安排。</strong></p>
+<p>- 今天到明天：在 <strong>Proteus 8</strong> 中按原理图搭建仿真电路（用 <code>TORCH_LDR</code> 模拟光照变化、信号源模拟拍手声），并在 Keil C51 中编写模块化程序，完成“白天发声、夜晚无声、夜晚拍手触发、延时关灯”四种工况的联合仿真；</p>
+<p>- 仿真验证通过后：进行参数标定与误差分析（测算不同光强对应的分压与 AD 值），根据进度决定是否扩展 AT24C02 掉电保存功能，并按学院模板整理 5500 字以上的设计说明书。”</p>
+</blockquote>
+<hr/>
+<h4>3.2 老师最可能追问的 5 个问题（提前背好，稳拿高分）</h4>
+<ol>
+<li><strong>Q1：“你这个光敏电阻为什么还要接 ADC0832，直接用比较器输出高低电平不行吗？”</strong></li>
+</ol>
+<ul>
+<li><strong>答</strong>：“直接用比较器也可以实现基本开关，但只能得到 0/1 开关量；加入 ADC0832 把光照电压数字化后，一方面能在单片机里做<strong>均值滤波</strong>，防止云层飘过或车灯一闪导致误判，另一方面可以在 LCD1602 上<strong>定量显示当前光照数值</strong>，并支持按键<strong>软件设定光照阈值</strong>，也方便我们后期在报告里做传感器静/动态特性标定与误差分析。”</li>
+</ul>
+<ol>
+<li><strong>Q2：“声音信号很微弱，你的电路怎么区分拍手/脚步声和环境里的背景噪声？”</strong></li>
+</ol>
+<ul>
+<li><strong>答</strong>：“做了<strong>硬件+软件双重抗干扰</strong>。硬件上先用 LM358 做约 100 倍交流放大，经二极管检波得到包络电压，再用第二级运放比较器搭配电位器 <code>RV2</code> 设定触发门槛电压，低于门槛的轻微背景噪声直接被硬件截断；软件上在单片机检测到触发电平后还加了 10ms 消抖确认，滤除瞬态毛刺。”</li>
+</ul>
+<ol>
+<li><strong>Q3：“如果楼道里一直有持续噪声（比如刮风、吵闹），你的灯会不会一直重置延时、永远关不掉？”</strong></li>
+</ol>
+<ul>
+<li><strong>答</strong>：“任务书专门提到了这一点，我们在软件里设计了<strong>防频繁重置机制</strong>：开灯进入倒计时后设置锁定期（比如单次触发不重触发，或仅在倒计时最后 10 秒内才允许再次续时），这样既保证人快走完时能续亮，又避免连续背景噪声把延时无限拉长。”</li>
+</ul>
+<ol>
+<li><strong>Q4：“你继电器驱动这边为什么既用了光耦又用了继电器？P1.4 为什么要低电平有效？”</strong></li>
+</ol>
+<ul>
+<li><strong>答</strong>：“PC817 光耦可以把单片机控制回路和继电器驱动侧的感性干扰隔离开，继电器触点再把 5V 弱电与 220V 强电物理隔离，并加了 1N4007 续流二极管吸收线圈断电产生的反向电动势；51 单片机复位上电时 IO 口默认输出高电平，改成低电平有效驱动光耦，就能防止通电瞬间灯闪一下的误动作。”</li>
+</ul>
+<ol>
+<li><strong>Q5：“你们在 Proteus 里怎么仿真话筒拍手和光线明暗？”</strong></li>
+</ol>
+<ul>
+<li><strong>答</strong>：“光照直接用 Proteus 自带的 <code>TORCH_LDR</code>（手电筒光敏电阻），运行仿真时鼠标点击 <code>+ / -</code> 就能实时调明暗；声音部分因为静态仿真收不到真实声音，我们在仿真测试时在话筒输出端接入 <code>1kHz / 10mV</code> 正弦激励源加触发开关来模拟拍手/脚步声，验证前级放大、检波、比较器和单片机整套链路。”</li>
+</ul>
+    </section>
+  </main>
+
+  <footer>
+    自动同步生成 · 每次课设更新后刷新本页面即可获取最新图纸、代码与文档
+  </footer>
+
+  <div class="lightbox" id="lightbox" onclick="if(event.target===this) closeLightbox()">
+    <div class="lb-bar">
+      <strong id="lbTitle">图纸预览</strong>
+      <div style="display:flex;gap:8px;">
+        <button class="btn-ghost" onclick="zoomImg(1.25)">放大 +</button>
+        <button class="btn-ghost" onclick="zoomImg(0.8)">缩小 -</button>
+        <button class="btn-ghost" onclick="resetZoom()">重置</button>
+        <a class="btn-dl" id="lbDl" href="#" download>下载原图</a>
+        <button class="btn-ghost" onclick="closeLightbox()">关闭 ✕</button>
+      </div>
+    </div>
+    <div class="lb-stage">
+      <img id="lbImg" src="" alt="预览" />
+    </div>
+  </div>
+
+  <script>
+    let scale = 1;
+    function openLightbox(src, title) {
+      scale = 1;
+      const img = document.getElementById('lbImg');
+      img.src = src;
+      img.style.transform = 'scale(1)';
+      document.getElementById('lbTitle').textContent = title;
+      document.getElementById('lbDl').href = src;
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+    function zoomImg(factor) {
+      scale = Math.max(0.5, Math.min(4, scale * factor));
+      document.getElementById('lbImg').style.transform = `scale(${scale})`;
+    }
+    function resetZoom() {
+      scale = 1;
+      document.getElementById('lbImg').style.transform = 'scale(1)';
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+  </script>
+</body>
+</html>

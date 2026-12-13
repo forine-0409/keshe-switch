@@ -711,7 +711,8 @@ def build_html(collected, zip_size):
       .img-wrap img {{ height: 185px; }}
       .log-list li {{ flex-direction: column; gap: 5px; }}
       .file-row {{ flex-direction: column; align-items: stretch; }}
-      .file-actions {{ width: 100%; justify-content: flex-end; padding-top: 6px; border-top: 1px dashed #eef2f7; }}
+      .file-main {{ flex: none; width: 100%; }}
+      .file-actions {{ width: 100%; justify-content: flex-end; padding-top: 8px; border-top: 1px dashed #eef2f7; }}
       .file-actions .btn-dl, .file-actions .btn-ghost {{ flex: 1; padding: 8px 10px; }}
       .doc-body {{ font-size: 14px; }}
       .lb-bar strong {{ width: 100%; }}

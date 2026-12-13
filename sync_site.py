@@ -323,37 +323,43 @@ def build_html(collected, zip_size):
       --border: #e5e7eb;
     }}
     * {{ box-sizing: border-box; }}
-    body {{
+    html, body {{
       margin: 0;
+      padding: 0;
+      width: 100%;
+      overflow-x: hidden;
       font-family: "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.65;
+      -webkit-text-size-adjust: 100%;
     }}
     .hero {{
       background: linear-gradient(135deg, #1a237e 0%, #283593 60%, #0277bd 100%);
       color: #fff;
-      padding: 36px 20px 30px;
+      padding: 28px 0 24px;
     }}
     .container {{
+      width: 100%;
       max-width: 1080px;
       margin: 0 auto;
-      padding: 0 16px;
+      padding: 0 14px;
     }}
     .hero h1 {{
       margin: 0 0 8px;
-      font-size: 26px;
-      letter-spacing: 0.5px;
+      font-size: 24px;
+      line-height: 1.3;
+      letter-spacing: 0.3px;
     }}
     .hero .sub {{
-      margin: 0 0 18px;
+      margin: 0 0 16px;
       color: #dbeafe;
-      font-size: 14.5px;
+      font-size: 14px;
     }}
     .hero-bar {{
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
       align-items: center;
       justify-content: space-between;
     }}
@@ -363,11 +369,12 @@ def build_html(collected, zip_size):
       border: 1px solid rgba(255,255,255,0.28);
       padding: 6px 12px;
       border-radius: 999px;
-      font-size: 13px;
+      font-size: 12.5px;
     }}
     .btn-zip {{
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 8px;
       background: #ffb300;
       color: #1a237e;
@@ -380,24 +387,54 @@ def build_html(collected, zip_size):
       transition: transform 0.15s ease, background 0.15s ease;
     }}
     .btn-zip:hover {{ background: #ffc107; transform: translateY(-1px); }}
-    main {{ padding: 24px 0 48px; }}
+    .quick-nav {{
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }}
+    .quick-nav-inner {{
+      display: flex;
+      gap: 8px;
+      padding: 8px 14px;
+      max-width: 1080px;
+      margin: 0 auto;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }}
+    .quick-nav a {{
+      flex-shrink: 0;
+      text-decoration: none;
+      color: var(--primary);
+      background: var(--primary-light);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }}
+    main {{ padding: 18px 0 48px; }}
     .card {{
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 22px;
-      margin-bottom: 22px;
+      padding: 20px;
+      margin-bottom: 18px;
       box-shadow: 0 2px 8px rgba(15,23,42,0.04);
+      max-width: 100%;
+      overflow: hidden;
     }}
     .card-title {{
-      margin: 0 0 16px;
-      font-size: 18px;
+      margin: 0 0 14px;
+      font-size: 17.5px;
       color: var(--primary);
       display: flex;
       align-items: center;
       gap: 8px;
       border-left: 4px solid var(--primary);
       padding-left: 10px;
+      line-height: 1.35;
     }}
     .log-list {{
       list-style: none;
@@ -406,10 +443,11 @@ def build_html(collected, zip_size):
     }}
     .log-list li {{
       display: flex;
-      gap: 12px;
+      gap: 10px;
       padding: 8px 0;
       border-bottom: 1px dashed var(--border);
-      font-size: 14.5px;
+      font-size: 14px;
+      word-break: break-word;
     }}
     .log-list li:last-child {{ border-bottom: none; }}
     .log-date {{
@@ -417,15 +455,15 @@ def build_html(collected, zip_size):
       background: var(--primary-light);
       color: var(--primary);
       font-weight: 700;
-      padding: 2px 9px;
+      padding: 2px 8px;
       border-radius: 6px;
-      font-size: 12.5px;
+      font-size: 12px;
       height: fit-content;
     }}
     .gallery {{
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
     }}
     .img-card {{
       border: 1px solid var(--border);
@@ -434,44 +472,44 @@ def build_html(collected, zip_size):
       background: #fafafa;
       display: flex;
       flex-direction: column;
+      min-width: 0;
     }}
     .img-wrap {{
       background: #fff;
-      padding: 10px;
+      padding: 8px;
       cursor: zoom-in;
       border-bottom: 1px solid var(--border);
     }}
     .img-wrap img {{
       width: 100%;
-      height: 220px;
+      height: 210px;
       object-fit: contain;
       display: block;
     }}
     .img-foot {{
-      padding: 12px 14px;
+      padding: 10px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }}
-    .img-foot strong {{ font-size: 14.5px; }}
+    .img-foot strong {{ font-size: 14px; }}
     .cat-group {{ margin-bottom: 16px; }}
     .cat-group:last-child {{ margin-bottom: 0; }}
     .cat-title {{
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 700;
       color: var(--muted);
       margin: 12px 0 8px;
-      text-transform: uppercase;
       letter-spacing: 0.5px;
     }}
     .file-row {{
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 12px 14px;
+      gap: 10px;
+      padding: 12px;
       border: 1px solid var(--border);
       border-radius: 10px;
       margin-bottom: 8px;
@@ -480,31 +518,35 @@ def build_html(collected, zip_size):
     }}
     .file-main {{
       display: flex;
-      align-items: center;
-      gap: 12px;
+      align-items: flex-start;
+      gap: 10px;
       min-width: 0;
-      flex: 1;
+      flex: 1 1 220px;
     }}
     .badge {{
       flex-shrink: 0;
-      min-width: 44px;
+      min-width: 40px;
       text-align: center;
       background: var(--primary-light);
       color: var(--primary);
       font-weight: 700;
-      font-size: 12px;
-      padding: 5px 8px;
-      border-radius: 8px;
+      font-size: 11.5px;
+      padding: 4px 7px;
+      border-radius: 7px;
+      margin-top: 2px;
     }}
-    .file-info {{ min-width: 0; }}
+    .file-info {{ min-width: 0; flex: 1; }}
     .file-name {{
       font-weight: 600;
-      font-size: 14.5px;
+      font-size: 14px;
       word-break: break-all;
+      line-height: 1.4;
     }}
     .file-desc {{
       font-size: 12.5px;
       color: var(--muted);
+      margin-top: 2px;
+      word-break: break-word;
     }}
     .file-actions {{
       display: flex;
@@ -512,14 +554,17 @@ def build_html(collected, zip_size):
       flex-shrink: 0;
     }}
     .btn-dl, .btn-ghost {{
-      display: inline-block;
-      padding: 7px 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7px 13px;
       border-radius: 8px;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 600;
       text-decoration: none;
       cursor: pointer;
       border: none;
+      white-space: nowrap;
     }}
     .btn-dl {{
       background: var(--primary);
@@ -533,12 +578,20 @@ def build_html(collected, zip_size):
     .btn-ghost:hover {{ background: #dfe5ff; }}
 
     /* Markdown Reader */
-    .doc-body h2 {{ font-size: 20px; color: var(--primary); margin-top: 22px; }}
-    .doc-body h3 {{ font-size: 17px; color: #0d47a1; border-bottom: 1px solid var(--border); padding-bottom: 6px; margin-top: 24px; }}
-    .doc-body h4 {{ font-size: 15.5px; color: #1f2937; margin-top: 18px; }}
+    .doc-body {{
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      font-size: 14.5px;
+    }}
+    .doc-body ul, .doc-body ol {{
+      padding-left: 20px;
+    }}
+    .doc-body h2 {{ font-size: 19px; color: var(--primary); margin-top: 20px; }}
+    .doc-body h3 {{ font-size: 16.5px; color: #0d47a1; border-bottom: 1px solid var(--border); padding-bottom: 6px; margin-top: 22px; }}
+    .doc-body h4 {{ font-size: 15px; color: #1f2937; margin-top: 16px; }}
     .doc-body blockquote {{
       margin: 12px 0;
-      padding: 12px 16px;
+      padding: 10px 14px;
       background: #f0f7ff;
       border-left: 4px solid var(--accent);
       border-radius: 0 8px 8px 0;
@@ -546,16 +599,17 @@ def build_html(collected, zip_size):
     }}
     .doc-body code {{
       background: #f1f5f9;
-      padding: 2px 6px;
+      padding: 1px 5px;
       border-radius: 4px;
       font-family: Consolas, monospace;
-      font-size: 13px;
+      font-size: 12.5px;
       color: #b71c1c;
+      word-break: break-all;
     }}
     .doc-body .math {{
       font-family: "Cambria Math", Georgia, serif;
       background: #fffbeb;
-      padding: 1px 6px;
+      padding: 1px 5px;
       border-radius: 4px;
       color: #92400e;
     }}
@@ -565,18 +619,27 @@ def build_html(collected, zip_size):
       padding: 10px;
       background: #fffbeb;
       border-radius: 8px;
-      font-size: 15px;
+      font-size: 14px;
+      overflow-x: auto;
     }}
-    .table-wrap {{ overflow-x: auto; margin: 12px 0; }}
+    .table-wrap {{
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 12px 0;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }}
     table {{
       width: 100%;
       border-collapse: collapse;
-      font-size: 13.5px;
-      min-width: 560px;
+      font-size: 13px;
+      min-width: 540px;
     }}
     th, td {{
       border: 1px solid var(--border);
-      padding: 9px 11px;
+      padding: 8px 10px;
       text-align: left;
       vertical-align: top;
     }}
@@ -588,10 +651,10 @@ def build_html(collected, zip_size):
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.88);
+      background: rgba(15, 23, 42, 0.92);
       z-index: 9999;
       flex-direction: column;
-      padding: 16px;
+      padding: 12px;
     }}
     .lightbox.open {{ display: flex; }}
     .lb-bar {{
@@ -600,31 +663,60 @@ def build_html(collected, zip_size):
       align-items: center;
       color: #fff;
       margin-bottom: 10px;
-      gap: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 14px;
+    }}
+    .lb-controls {{
+      display: flex;
+      gap: 6px;
       flex-wrap: wrap;
     }}
     .lb-stage {{
       flex: 1;
       overflow: auto;
+      -webkit-overflow-scrolling: touch;
       display: flex;
       align-items: center;
       justify-content: center;
       background: rgba(255,255,255,0.06);
       border-radius: 10px;
-      padding: 12px;
+      padding: 8px;
     }}
     .lb-stage img {{
       max-width: 100%;
       max-height: 100%;
       background: #fff;
       border-radius: 6px;
+      transform-origin: center center;
       transition: transform 0.15s ease;
     }}
     footer {{
       text-align: center;
       color: var(--muted);
-      font-size: 12.5px;
-      padding: 12px 0 32px;
+      font-size: 12px;
+      padding: 12px 14px 32px;
+    }}
+
+    /* Mobile Responsive Overrides */
+    @media (max-width: 680px) {{
+      .hero {{ padding: 20px 0 18px; }}
+      .hero h1 {{ font-size: 19px; }}
+      .hero .sub {{ font-size: 13px; margin-bottom: 12px; }}
+      .btn-zip {{ width: 100%; padding: 11px 14px; font-size: 14px; }}
+      .pill {{ width: 100%; text-align: center; }}
+      .card {{ padding: 14px; border-radius: 12px; margin-bottom: 14px; }}
+      .card-title {{ font-size: 16px; }}
+      .gallery {{ grid-template-columns: 1fr; }}
+      .img-wrap img {{ height: 185px; }}
+      .log-list li {{ flex-direction: column; gap: 5px; }}
+      .file-row {{ flex-direction: column; align-items: stretch; }}
+      .file-actions {{ width: 100%; justify-content: flex-end; padding-top: 6px; border-top: 1px dashed #eef2f7; }}
+      .file-actions .btn-dl, .file-actions .btn-ghost {{ flex: 1; padding: 8px 10px; }}
+      .doc-body {{ font-size: 14px; }}
+      .lb-bar strong {{ width: 100%; }}
+      .lb-controls {{ width: 100%; }}
+      .lb-controls button, .lb-controls a {{ flex: 1; padding: 7px 6px; font-size: 12px; }}
     }}
   </style>
 </head>
@@ -642,16 +734,25 @@ def build_html(collected, zip_size):
     </div>
   </header>
 
+  <nav class="quick-nav">
+    <div class="quick-nav-inner">
+      <a href="#sec-log">最新进展</a>
+      <a href="#sec-diagrams">图纸预览</a>
+      <a href="#sec-files">全部下载</a>
+      <a href="#sec-guide">方案与汇报稿</a>
+    </div>
+  </nav>
+
   <main class="container">
-    <section class="card">
+    <section class="card" id="sec-log">
       <h2 class="card-title">最新同步进展</h2>
       <ul class="log-list">
         {changelog_items}
       </ul>
     </section>
 
-    <section class="card">
-      <h2 class="card-title">核心图纸在线预览（点击图片可全屏放大）</h2>
+    <section class="card" id="sec-diagrams">
+      <h2 class="card-title">核心图纸在线预览（点击放大）</h2>
       <div class="gallery">
         <div class="img-card">
           <div class="img-wrap" onclick="openLightbox('./files/{urllib.parse.quote('声光控开关_硬件原理图_Proteus参考.png')}', '硬件原理图（Proteus参考）')">
@@ -678,13 +779,13 @@ def build_html(collected, zip_size):
       </div>
     </section>
 
-    <section class="card">
+    <section class="card" id="sec-files">
       <h2 class="card-title">全部文件直接下载</h2>
       {''.join(files_sections)}
     </section>
 
-    <section class="card doc-body">
-      <h2 class="card-title">课设总体方案、Proteus 仿真避坑与组会汇报稿（手机直接看）</h2>
+    <section class="card doc-body" id="sec-guide">
+      <h2 class="card-title">课设总体方案、Proteus 避坑与组会汇报稿（手机直接看）</h2>
       {guide_html}
     </section>
   </main>
@@ -696,10 +797,10 @@ def build_html(collected, zip_size):
   <div class="lightbox" id="lightbox" onclick="if(event.target===this) closeLightbox()">
     <div class="lb-bar">
       <strong id="lbTitle">图纸预览</strong>
-      <div style="display:flex;gap:8px;">
-        <button class="btn-ghost" onclick="zoomImg(1.25)">放大 +</button>
-        <button class="btn-ghost" onclick="zoomImg(0.8)">缩小 -</button>
-        <button class="btn-ghost" onclick="resetZoom()">重置</button>
+      <div class="lb-controls">
+        <button class="btn-ghost" onclick="zoomImg(1.3)">放大 +</button>
+        <button class="btn-ghost" onclick="zoomImg(0.75)">缩小 -</button>
+        <a class="btn-ghost" id="lbOpen" href="#" target="_blank" rel="noopener">新页查看</a>
         <a class="btn-dl" id="lbDl" href="#" download>下载原图</a>
         <button class="btn-ghost" onclick="closeLightbox()">关闭 ✕</button>
       </div>
@@ -718,6 +819,7 @@ def build_html(collected, zip_size):
       img.style.transform = 'scale(1)';
       document.getElementById('lbTitle').textContent = title;
       document.getElementById('lbDl').href = src;
+      document.getElementById('lbOpen').href = src;
       document.getElementById('lightbox').classList.add('open');
     }}
     function closeLightbox() {{
